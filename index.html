@@ -98,20 +98,13 @@ a:focus-visible, input:focus-visible, button:focus-visible, video:focus-visible 
 
 /* Top band */
 .top { background: var(--hero); color: var(--hero-ink); padding: 26px 0 96px; }
-/* The logo's drawing starts 4px below the top of its box. Pulling it up 4px puts the top of the logo on the top of
-   the hairline and the bottom of its wordmark on the baseline of the page name. */
-.brand { display: flex; align-items: flex-start; gap: 20px; }
-.logo { display: block; flex: none; height: 30px; width: auto; margin-top: -4px; color: var(--hero-ink); }
-.brand-text { padding-left: 20px; border-left: 1px solid oklch(97.05% 0.01 254.6 / 0.28); }
+/* The page name sits on the cards' left edge and the logo ends on the right edge of the search box.
+   The logo's drawing starts 4px below the top of its box, so a 2px nudge puts its top level with the top of the
+   capitals in the page name. The logo comes first in the markup, so the row is reversed to show it on the right. */
+.brand { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: flex-start; gap: 20px; }
+.logo { display: block; flex: none; height: 30px; width: auto; margin-top: 2px; color: var(--hero-ink); }
 h1 { margin: 0; font-size: 24px; line-height: 1.29; font-weight: 700; }
 .lede { margin: 2px 0 0; color: var(--hero-soft); }
-/* Wide screens: the logo hangs in the margin left of the cards, the hairline sits on the cards' left edge,
-   and the page name lines up with the text inside the cards. Narrower screens keep logo, hairline, name in a row. */
-@media (min-width: 1360px) {
-  .brand { position: relative; }
-  .logo { position: absolute; top: 0; right: calc(100% + 12px); }
-  .brand-text { padding-left: 32px; }
-}
 
 /* Page grid: the feed rides up over the band, the filters start below it */
 .layout {
@@ -243,7 +236,6 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
   .top { padding-bottom: 26px; }
   .brand { flex-direction: column; align-items: flex-start; gap: 14px; }
   .logo { margin-top: 0; }
-  .brand-text { padding-left: 0; border-left: 0; }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 22px; }
   .rail-col { order: -1; padding-top: 0; }
   .rail { position: static; gap: 14px; }
