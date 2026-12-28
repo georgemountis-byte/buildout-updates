@@ -103,6 +103,13 @@ a:focus-visible, input:focus-visible, button:focus-visible, video:focus-visible 
 .brand-text { padding-left: 20px; border-left: 1px solid oklch(97.05% 0.01 254.6 / 0.28); }
 h1 { margin: 0; font-size: 24px; line-height: 1.29; font-weight: 700; }
 .lede { margin: 2px 0 0; color: var(--hero-soft); }
+/* Wide screens: the logo hangs in the margin left of the cards, the hairline sits on the cards' left edge,
+   and the page name lines up with the text inside the cards. Narrower screens keep logo, hairline, name in a row. */
+@media (min-width: 1360px) {
+  .brand { position: relative; }
+  .logo { position: absolute; top: 50%; right: calc(100% + 12px); transform: translateY(-50%); }
+  .brand-text { padding-left: 32px; }
+}
 
 /* Page grid: the feed rides up over the band, the filters start below it */
 .layout {
