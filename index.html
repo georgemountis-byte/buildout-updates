@@ -98,13 +98,16 @@ a:focus-visible, input:focus-visible, button:focus-visible, video:focus-visible 
 
 /* Top band */
 .top { background: var(--hero); color: var(--hero-ink); padding: 26px 0 96px; }
-/* The page name sits on the cards' left edge and the logo ends on the right edge of the search box.
+/* The logo sits on the cards' left edge and the page name is right-aligned on the cards' right edge.
+   The row's right padding is the page's 20px plus the filter column and its gap (232px + 36px, the same numbers
+   as .layout below), which makes the row exactly as wide as the cards.
    The logo's drawing starts 4px below the top of its box, so a 2px nudge puts its top level with the top of the
-   capitals in the page name. The logo comes first in the markup, so the row is reversed to show it on the right. */
-.brand { display: flex; flex-direction: row-reverse; justify-content: space-between; align-items: flex-start; gap: 20px; }
+   capitals in the page name. */
+.brand { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-right: 288px; }
 .logo { display: block; flex: none; height: 30px; width: auto; margin-top: 2px; color: var(--hero-ink); }
+.brand-text { text-align: right; }
 h1 { margin: 0; font-size: 24px; line-height: 1.29; font-weight: 700; }
-.lede { margin: 2px 0 0; color: var(--hero-soft); }
+.lede { margin: 2px 0 0; color: var(--hero-soft); text-wrap: balance; }
 
 /* Page grid: the feed rides up over the band, the filters start below it */
 .layout {
@@ -234,8 +237,9 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
 
 @media (max-width: 880px) {
   .top { padding-bottom: 26px; }
-  .brand { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .brand { flex-direction: column; align-items: flex-start; gap: 14px; padding-right: 20px; }
   .logo { margin-top: 0; }
+  .brand-text { text-align: left; }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 22px; }
   .rail-col { order: -1; padding-top: 0; }
   .rail { position: static; gap: 14px; }
