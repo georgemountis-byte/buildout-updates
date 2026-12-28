@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's New in Buildout</title>
+<meta name="description" content="Product news and updates for Buildout's Brokerage Operating System.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root {
+  /* Layout: a news feed. A navy band carries the logo and page name, the first card rides up over it,
+     and a plain search and category list sits to the right. Each card shows a title, a short intro and
+     one real picture or video; Read More opens the rest.
+     Colors, sizes and radii are Blueprint tokens (packages/tokens). Blueprint's font is proxima-nova from
+     Adobe Fonts, which this host cannot load, so Figtree stands in. */
+  --ground: oklch(97.59% 0 264.54);
+  --surface: #FFFFFF;
+  --ink: oklch(26.85% 0.02 266.3);
+  --ink-soft: oklch(48.56% 0.04 259.21);
+  --line: oklch(88.69% 0.01 259.82);
+  --card-line: oklch(94.87% 0.01 264.53);
+  --field-line: oklch(66.43% 0.04 256);
+  --accent: oklch(48.35% 0.24 298.01);
+  --on-accent: oklch(97.61% 0.01 304.14);
+  --select: oklch(42.18% 0.17 265.37);
+  --hero: oklch(28.68% 0.08 266.97);
+  --hero-ink: oklch(97.05% 0.01 254.6);
+  --hero-soft: oklch(88.47% 0.05 252.67);
+  --roll-bg: oklch(96.23% 0.06 95.13);
+  --roll-ink: oklch(28.1% 0.08 44.41);
+  --roll-line: oklch(77.12% 0.17 65.68);
+  --shadow: 0 1px 3px 0 oklch(0% 0 0 / 0.08), 0 4px 10px -2px oklch(0% 0 0 / 0.07);
+  --font: "proxima-nova", "Proxima Nova", "Figtree", "Helvetica Neue", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ground: oklch(20% 0.02 266.3);
+    --surface: oklch(26.85% 0.02 266.3);
+    --ink: oklch(97.59% 0 264.54);
+    --ink-soft: oklch(78.33% 0.03 261.13);
+    --line: oklch(42.16% 0.04 260.56);
+    --card-line: oklch(38.05% 0.03 259.74);
+    --field-line: oklch(55.42% 0.05 257.53);
+    --accent: oklch(82.32% 0.11 303.94);
+    --on-accent: oklch(28.35% 0.14 298.99);
+    --select: oklch(81.36% 0.09 249.96);
+    --hero: oklch(28.68% 0.08 266.97);
+    --hero-ink: oklch(97.05% 0.01 254.6);
+    --hero-soft: oklch(88.47% 0.05 252.67);
+    --roll-bg: oklch(28.1% 0.08 44.41);
+    --roll-ink: oklch(92.73% 0.12 95.97);
+    --roll-line: oklch(55.85% 0.16 45.61);
+    --shadow: 0 1px 3px 0 oklch(0% 0 0 / 0.4);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: oklch(20% 0.02 266.3);
+  --surface: oklch(26.85% 0.02 266.3);
+  --ink: oklch(97.59% 0 264.54);
+  --ink-soft: oklch(78.33% 0.03 261.13);
+  --line: oklch(42.16% 0.04 260.56);
+  --card-line: oklch(38.05% 0.03 259.74);
+  --field-line: oklch(55.42% 0.05 257.53);
+  --accent: oklch(82.32% 0.11 303.94);
+  --on-accent: oklch(28.35% 0.14 298.99);
+  --select: oklch(81.36% 0.09 249.96);
+  --hero: oklch(28.68% 0.08 266.97);
+  --hero-ink: oklch(97.05% 0.01 254.6);
+  --hero-soft: oklch(88.47% 0.05 252.67);
+  --roll-bg: oklch(28.1% 0.08 44.41);
+  --roll-ink: oklch(92.73% 0.12 95.97);
+  --roll-line: oklch(55.85% 0.16 45.61);
+  --shadow: 0 1px 3px 0 oklch(0% 0 0 / 0.4);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.53;
+}
+a { color: var(--select); text-underline-offset: 3px; }
+a:focus-visible, input:focus-visible, button:focus-visible, video:focus-visible {
+  outline: 2px solid var(--select);
+  outline-offset: 2px;
+}
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+
+/* Top band */
+.top { background: var(--hero); color: var(--hero-ink); padding: 26px 0 96px; }
+.brand { display: flex; align-items: center; gap: 20px; }
+.logo { display: block; flex: none; height: 30px; width: auto; color: var(--hero-ink); }
+.brand-text { padding-left: 20px; border-left: 1px solid oklch(97.05% 0.01 254.6 / 0.28); }
+h1 { margin: 0; font-size: 24px; line-height: 1.29; font-weight: 700; }
+.lede { margin: 2px 0 0; color: var(--hero-soft); }
+
+/* Page grid: the feed rides up over the band, the filters start below it */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 232px;
+  gap: 36px;
+  align-items: start;
+  margin-top: -64px;
+  padding-bottom: 64px;
+}
+.feed { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+
+/* Release card */
+.post {
+  background: var(--surface);
+  border: 1px solid var(--card-line);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 26px 32px 28px;
+  scroll-margin-top: 16px;
+}
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-soft); }
+.pill { padding: 1px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; border: 1px solid transparent; }
+.pill-new { background: var(--accent); color: var(--on-accent); }
+.pill-roll { background: var(--roll-bg); color: var(--roll-ink); border-color: var(--roll-line); }
+.meta time { font-variant-numeric: tabular-nums; }
+h2 { margin: 8px 0 0; font-size: 26px; line-height: 1.25; font-weight: 700; text-wrap: pretty; }
+.nb { white-space: nowrap; }
+h2 a { color: var(--select); text-decoration: none; }
+h2 a:hover { text-decoration: underline; }
+.intro { margin: 12px 0 0; }
+h3 { margin: 24px 0 8px; font-size: 17px; font-weight: 700; }
+.points { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+.steps { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
+.note { margin: 16px 0 0; }
+.sub { margin: 0 0 10px; }
+.more { margin: 18px 0 0; font-weight: 600; }
+
+/* Pictures and video: real product screens, saved beside this page in shots/ */
+.shot { margin: 20px 0 0; }
+.zoom { display: block; width: 100%; padding: 0; border: 0; border-radius: 8px; background: none; cursor: zoom-in; }
+.zoom img, .shot video { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
+
+/* Step captions under a video: numbered steps you can click to jump, and the current step in words */
+.cues { margin: 12px 0 0; padding-left: 24px; display: flex; flex-direction: column; gap: 6px; }
+.js .cues { display: none; }
+.cue { display: none; }
+.js .cue { display: flex; align-items: flex-start; gap: 14px; margin: 10px 0 0; padding: 12px 14px; background: var(--ground); border: 1px solid var(--line); border-radius: 8px; }
+.cue-steps { display: flex; flex: none; gap: 6px; }
+.cue-steps button { width: 30px; height: 30px; padding: 0; font: inherit; font-size: 14px; font-weight: 700; color: var(--select); background: var(--surface); border: 1px solid var(--field-line); border-radius: 6px; cursor: pointer; }
+.cue-steps button[aria-current="step"] { color: var(--surface); background: var(--select); border-color: var(--select); }
+.cue-text { margin: 0; min-height: 52px; }
+.js .cue.cue-many { flex-direction: column; gap: 8px; }
+.cue-many .cue-steps { flex-wrap: wrap; }
+@media (max-width: 880px) { .js .cue { flex-direction: column; gap: 8px; } .cue-text { min-height: 0; } }
+
+/* Read More: the rest of a card shows as a short faded preview until it is opened */
+.rest { margin-top: 2px; }
+.js .post:not(.open) .rest {
+  max-height: 150px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 20%, transparent 74%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 20%, transparent 74%);
+}
+.expand { display: none; }
+.js .expand {
+  display: block;
+  position: relative;
+  margin: 26px auto 0;
+  padding: 8px 20px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.js .post:not(.open) .expand { margin-top: -34px; }
+.js .expand:hover { background: var(--accent); color: var(--on-accent); }
+
+/* Enlarged picture */
+#viewer { width: fit-content; max-width: 96vw; max-height: 94vh; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); cursor: zoom-out; }
+#viewer::backdrop { background: rgba(10, 16, 40, .72); }
+#viewer img { display: block; max-width: 100%; max-height: calc(94vh - 84px); width: auto; height: auto; border-radius: 6px; background: #fff; }
+#viewer-close { display: block; margin: 0 0 10px auto; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: 700; color: var(--on-accent); background: var(--accent); border: 0; border-radius: 6px; cursor: pointer; }
+
+/* Search and categories: plain, no box, like a sidebar list */
+.rail-col { align-self: stretch; padding-top: 88px; }
+.rail { position: sticky; top: 20px; display: flex; flex-direction: column; gap: 20px; }
+.search { position: relative; }
+.search input {
+  width: 100%;
+  padding: 10px 40px 10px 14px;
+  font: inherit;
+  font-size: 17px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--field-line);
+  border-radius: 6px;
+}
+.search svg { position: absolute; right: 12px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: var(--ink-soft); pointer-events: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+.checks { display: flex; flex-direction: column; gap: 12px; }
+.check { display: flex; align-items: center; gap: 12px; font-size: 17px; cursor: pointer; }
+.check input { width: 18px; height: 18px; margin: 0; accent-color: var(--select); }
+#count { margin: 0; font-size: 14px; color: var(--ink-soft); }
+#clear {
+  align-self: flex-start;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.empty { margin: 0; padding: 28px 32px; background: var(--surface); border: 1px dashed var(--field-line); border-radius: 12px; }
+.foot { margin: 0; font-size: 14px; color: var(--ink-soft); text-align: center; }
+.post[hidden], .empty[hidden], #clear[hidden] { display: none; }
+
+@media (max-width: 880px) {
+  .top { padding-bottom: 26px; }
+  .brand { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .brand-text { padding-left: 0; border-left: 0; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 22px; }
+  .rail-col { order: -1; padding-top: 0; }
+  .rail { position: static; gap: 14px; }
+  .checks { flex-direction: row; flex-wrap: wrap; gap: 8px 22px; }
+  .post { padding: 20px 20px 22px; }
+  h2 { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap brand">
+    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 116 30" fill="currentColor" role="img" aria-label="Buildout"><path d="M60.91,5.84h.77a.87.87,0,0,1,.86.86v16a.85.85,0,0,1-.86.86h-.77a.85.85,0,0,1-.86-.84V6.7a.87.87,0,0,1,.86-.86Z"/><path d="M50.3,20.87a3.35,3.35,0,0,0,.87-2.41v-6.3a.87.87,0,0,1,.85-.87h.77a.87.87,0,0,1,.86.86v6.48a5.42,5.42,0,0,1-1.31,3.73,6.4,6.4,0,0,1-8.9,0,5.52,5.52,0,0,1-1.34-3.73V12.15a.87.87,0,0,1,.86-.86h.76a.86.86,0,0,1,.86.86h0v6.3a3.37,3.37,0,0,0,.89,2.4,3.06,3.06,0,0,0,2.39,1A3,3,0,0,0,50.3,20.87Z"/><path d="M107.5,13.42H106a.86.86,0,0,1-.86-.86h0v-.41a.87.87,0,0,1,.86-.86h1.52V8a.86.86,0,0,1,.84-.86h.85a.86.86,0,0,1,.86.86h0v3.26h3a.86.86,0,0,1,.86.86h0v.41a.85.85,0,0,1-.86.86h-3V19.2a3.61,3.61,0,0,0,.49,2.18,1.72,1.72,0,0,0,1.4.6,2.68,2.68,0,0,0,1.22-.23,1.51,1.51,0,0,0,.35-.2.86.86,0,0,1,1.14.22l.17.23a.81.81,0,0,1-.14,1.15h0a4.3,4.3,0,0,1-1.06.61,5.21,5.21,0,0,1-2,.36A3.88,3.88,0,0,1,108.47,23a5.41,5.41,0,0,1-1-3.55Z"/><path d="M100.61,20.87a3.29,3.29,0,0,0,.86-2.41v-6.3a.87.87,0,0,1,.85-.87h.78a.86.86,0,0,1,.85.86v6.48a5.42,5.42,0,0,1-1.3,3.73,6.41,6.41,0,0,1-8.91,0,5.52,5.52,0,0,1-1.34-3.73V12.15a.88.88,0,0,1,.86-.86H94a.88.88,0,0,1,.86.87v6.3a3.31,3.31,0,0,0,5.71,2.4Z"/><path d="M56.46,11.29h.77a.86.86,0,0,1,.86.86h0V22.73a.85.85,0,0,1-.86.86h-.77a.87.87,0,0,1-.86-.86V12.15A.88.88,0,0,1,56.46,11.29Z"/><path d="M55.36,7.17a.87.87,0,0,1,.86-.86h1.15a.86.86,0,0,1,.86.86h0V8.31a.86.86,0,0,1-.86.86H56.22a.87.87,0,0,1-.86-.86Z"/><path d="M12.8,26.11l4.68-2.71a1.69,1.69,0,0,0,.86-1.48v-8a1.7,1.7,0,0,0-.86-1.48L13,9.82a1.71,1.71,0,0,0-1.72,0l-4.68,2.7a.43.43,0,0,0-.17.57.46.46,0,0,0,.17.17L11.3,16a1.7,1.7,0,0,1,.86,1.48v8.29a.44.44,0,0,0,.47.4A.49.49,0,0,0,12.8,26.11Z"/><path d="M22.08,22.19a.84.84,0,0,0,1.14-.31.8.8,0,0,0,.1-.41V11a1.55,1.55,0,0,0-.23-.86,1.59,1.59,0,0,0-.63-.63L17.74,6.79,13,4.06a1.81,1.81,0,0,0-.86-.23,1.76,1.76,0,0,0-.86.23L6.57,6.79,1.85,9.52a1.73,1.73,0,0,0-.63.63A1.8,1.8,0,0,0,1,11V21.47a.84.84,0,0,0,.83.84.76.76,0,0,0,.42-.12h0l.81-.47A.84.84,0,0,0,3.48,21V12.45a1.73,1.73,0,0,1,.23-.86A1.78,1.78,0,0,1,4.34,11L7.82,9,11.3,7a1.76,1.76,0,0,1,.86-.23A1.81,1.81,0,0,1,13,7l3.47,2L20,11a1.59,1.59,0,0,1,.63.63,1.55,1.55,0,0,1,.23.86V21a.87.87,0,0,0,.43.75l.82.47Z"/><path d="M8.83,18.52l-.46-.26A.88.88,0,0,1,8,17.51v-.72a.43.43,0,0,1,.41-.43.46.46,0,0,1,.23.06l1.09.63a.85.85,0,0,1,.43.74h0a.83.83,0,0,1-.82.87A.81.81,0,0,1,8.83,18.52Z"/><path d="M8.83,21.78l-.46-.27A.86.86,0,0,1,8,20.77v-.72a.43.43,0,0,1,.41-.43.46.46,0,0,1,.23.06l1.09.63a.85.85,0,0,1,.43.74h0a.83.83,0,0,1-.82.87A.81.81,0,0,1,8.83,21.78Z"/><path d="M84.37,24.16a6.78,6.78,0,0,1-2.66-.52,6.22,6.22,0,0,1-2.08-1.44,7,7,0,0,1-1.37-2.11,6.89,6.89,0,0,1,0-5.13,7,7,0,0,1,1.37-2.1,6.52,6.52,0,0,1,2.08-1.44,6.78,6.78,0,0,1,2.66-.52,6.48,6.48,0,0,1,4.73,2A6.65,6.65,0,0,1,89,22.32a6.74,6.74,0,0,1-2,1.32A6.52,6.52,0,0,1,84.37,24.16Zm0-2.32A3.47,3.47,0,0,0,86,21.47a3.79,3.79,0,0,0,1.25-1A4,4,0,0,0,88,19.09a4.53,4.53,0,0,0,.26-1.59,4.51,4.51,0,0,0-.22-1.5,4.18,4.18,0,0,0-.79-1.39,4.06,4.06,0,0,0-1.25-1,3.75,3.75,0,0,0-1.65-.36,3.82,3.82,0,0,0-1.66.36,4.31,4.31,0,0,0-1.25,1A4.6,4.6,0,0,0,80.68,16a4.89,4.89,0,0,0-.27,1.6,5,5,0,0,0,.27,1.58,4.39,4.39,0,0,0,.79,1.38,4.31,4.31,0,0,0,1.25,1A3.48,3.48,0,0,0,84.37,21.84Z"/><path d="M75.47,5.85H74.7a.87.87,0,0,0-.86.86h0v5a6.14,6.14,0,0,0-.63-.31,6.71,6.71,0,0,0-2.66-.52,6.64,6.64,0,0,0-2.63.52,7.39,7.39,0,0,0-.74.38,6.64,6.64,0,0,0-2.4,2.48c-.12.22-.24.45-.34.68a7.09,7.09,0,0,0,0,5.13,7.37,7.37,0,0,0,.34.69,6.49,6.49,0,0,0,1,1.42,5.6,5.6,0,0,0,1,.82,4,4,0,0,0,.37.25,6.55,6.55,0,0,0,1,.48,6.79,6.79,0,0,0,5.64-.45l.08-.05A4.32,4.32,0,0,0,75,22.36a5.43,5.43,0,0,0,1.34-3.73V6.71A.87.87,0,0,0,75.47,5.85ZM73.84,17.53v.93a3.29,3.29,0,0,1-.9,2.4,2.81,2.81,0,0,1-1.14.78,3.76,3.76,0,0,1-1.25.2,3.69,3.69,0,0,1-1.66-.37,3.89,3.89,0,0,1-1.25-1,4.69,4.69,0,0,1-.4-.56,6.84,6.84,0,0,1-.38-.82,5.35,5.35,0,0,1-.26-1.59h0a5.47,5.47,0,0,1,.26-1.6,6,6,0,0,1,.38-.81,5.81,5.81,0,0,1,.4-.57,4.18,4.18,0,0,1,1.25-1,3.82,3.82,0,0,1,1.66-.36,3.52,3.52,0,0,1,1.25.2,3,3,0,0,1,1.14.77,3.33,3.33,0,0,1,.9,2.4Z"/><path d="M40.19,15c-.1-.23-.21-.46-.33-.68a6.63,6.63,0,0,0-1-1.42,6.38,6.38,0,0,0-1.36-1.06,5.72,5.72,0,0,0-.74-.38,6.57,6.57,0,0,0-2.63-.52,6.78,6.78,0,0,0-2.66.52c-.22.09-.42.2-.63.31v-5A.86.86,0,0,0,30,5.91h-.77a.88.88,0,0,0-.86.86V18.63a5.52,5.52,0,0,0,1.34,3.73,4.57,4.57,0,0,0,1.07.89l.08.05a6.83,6.83,0,0,0,5.65.45,5.76,5.76,0,0,0,1-.48c.13-.08.26-.16.38-.25a6.07,6.07,0,0,0,1-.82,6.39,6.39,0,0,0,1-1.42,4.37,4.37,0,0,0,.33-.69,7,7,0,0,0,0-5.13ZM38,17.53h0a4.53,4.53,0,0,1-.26,1.59,4.07,4.07,0,0,1-.38.82,3.17,3.17,0,0,1-.4.56,3.79,3.79,0,0,1-1.25,1,3.63,3.63,0,0,1-1.66.37,3.85,3.85,0,0,1-1.25-.2,3,3,0,0,1-1.14-.78,3.37,3.37,0,0,1-.9-2.4v-1.9a3.42,3.42,0,0,1,.9-2.4,3.15,3.15,0,0,1,1.14-.77,3.6,3.6,0,0,1,1.25-.2,3.63,3.63,0,0,1,1.66.37,4.06,4.06,0,0,1,1.65,1.57,3.73,3.73,0,0,1,.38.81,4.63,4.63,0,0,1,.26,1.6Z"/></svg>
+    <div class="brand-text">
+      <h1>What's New in Buildout</h1>
+      <p class="lede">Product news and updates for the Brokerage Operating System.</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <main class="feed" id="feed">
+
+    <article class="post" id="property-valuations" data-tags="valuations deals ai">
+      <div class="meta">
+        <span class="pill pill-roll">Rolling Out</span>
+        <time datetime="2026-12">December 2026</time>
+      </div>
+      <h2><a href="#property-valuations">Property Valuations From Your Rent Roll and <span class="nb">T-12</span></a></h2>
+      <p class="intro">Before a pitch, you need a price you can explain to the owner. Buildout can now value a multifamily or self storage property from the documents you already have. Every number is backed by your documents and current market data.</p>
+      <figure class="shot">
+        <video src="shots/valuation.mp4" poster="shots/valuation-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="One valuation from start to finish: opening the deal, clicking Valuation in the deal menu, clicking Value this property, choosing a Lite valuation, adding the rent roll and T-12 from the deal's files, running it, then the value range, prices, rents, income, expenses and how the range was worked out."></video>
+        <ol class="cues">
+          <li data-at="0">Open the deal from your Deals list.</li>
+          <li data-at="3.25">Click <strong>Valuation</strong> in the deal's left menu.</li>
+          <li data-at="5.95">Click <strong>Value this property</strong>.</li>
+          <li data-at="9.25">Pick <strong>Lite</strong> for a quick first read or <strong>Thorough</strong> for the full underwriting.</li>
+          <li data-at="14.05">Click <strong>Add a document</strong> and pick the rent roll and T-12 from the deal's files.</li>
+          <li data-at="18.15">Click <strong>Run Lite valuation</strong>.</li>
+          <li data-at="22.85">The valuation runs in the background. A Lite run can take around 30 minutes, and you can leave the page.</li>
+          <li data-at="26.75">The value range comes back, with Low, List and High prices beside it.</li>
+          <li data-at="34.05">Rents by unit type from your rent roll, with rental comps nearby.</li>
+          <li data-at="38.75">Income and expenses from your T-12, line by line.</li>
+          <li data-at="47.95">How the range was worked out: the value at each cap rate and the NOI behind it.</li>
+          <li data-at="53.25">Download the Excel model, and set the asking price when you are ready.</li>
+        </ol>
+        <figcaption>One real valuation in a demo account, start to finish, with the wait cut out. Private details are blurred, and the pointer is drawn in to show where to click.</figcaption>
+      </figure>
+      <div class="rest">
+        <h3>What's New</h3>
+        <ul class="points">
+          <li><strong>A value range, not a single guess.</strong> See the range with the NOI, cap rate range and buyer's return behind it.</li>
+          <li><strong>Low, List and High prices.</strong> Compare three prices side by side. Buildout never changes your asking price on its own.</li>
+          <li><strong>Comps and the buyer's math.</strong> Nearby rental comps and recent sales on a map, plus the IRR, cash-on-cash return and equity multiple a buyer would earn at your price.</li>
+          <li><strong>What to raise with the owner.</strong> Questions for the owner and documents to request, ready to copy.</li>
+          <li><strong>Take it further.</strong> Download the Excel model, or ask Otto to build the BOV, an Offering Memorandum or a one-page teaser from the valuation.</li>
+        </ul>
+        <figure class="shot">
+          <button type="button" class="zoom" title="Click to enlarge"><img src="shots/valuation.png" width="2000" height="588" loading="lazy" alt="The top of the Valuation page: a value range with the NOI, cap rate range and buyer's IRR behind it, and Low, List and High prices beside it."></button>
+          <figcaption>Low, List and High prices sit beside the value range. Click to enlarge.</figcaption>
+        </figure>
+        <h3>How to Use It</h3>
+        <ol class="steps">
+          <li>Add the rent roll and T-12 to a multifamily or self storage deal.</li>
+          <li>Open the deal and click <strong>Valuation</strong> in the left menu.</li>
+          <li>Click <strong>Value this property</strong> and choose a Lite or Thorough valuation, depending on how deep you need to go.</li>
+          <li>Click <strong>Add a document</strong>, pick the rent roll and T-12 from the deal's files, then click <strong>Run</strong>.</li>
+          <li>Check the <strong>Critical Assumptions</strong>, then pick <strong>Low</strong>, <strong>List</strong> or <strong>High</strong> to compare prices.</li>
+        </ol>
+        <p class="note"><strong>Good to know.</strong> Valuations cover multifamily and self storage today. A Lite valuation can take around 30 minutes, and you can leave the page while it runs. The feature is marked Beta and is rolling out, so you may not see it on your account yet. Always review a valuation before you share it with a client.</p>
+      </div>
+      <button type="button" class="expand">Read More</button>
+    </article>
+
+    <article class="post" id="calling" data-tags="calling contacts">
+      <div class="meta">
+        <span class="pill pill-new">New</span>
+        <time datetime="2026-12">December 2026</time>
+      </div>
+      <h2><a href="#calling">Call Your Contacts From Buildout</a></h2>
+      <p class="intro">Click a phone number and the call goes out through your browser. There is nothing to install, and every call you log lands on the contact's timeline.</p>
+      <figure class="shot">
+        <video src="shots/calling.mp4" poster="shots/calling-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Calling from a contact: the phone number with a Dial tooltip, the Call button on the Call tab, the call bar counting down from 5 with Dial Now and Cancel, the Otto panel opening beside the call, the call bar showing Connecting with a timer, a microphone button and Hang Up, then a note and the No Answer outcome with the Log Call button, and a logged call on the contact's timeline."></video>
+        <ol class="cues">
+          <li data-at="0">Open a contact.</li>
+          <li data-at="2.95">Click the phone number to dial it.</li>
+          <li data-at="5.85">Or open the <strong>Call</strong> tab in Log Activity and click <strong>Call</strong>.</li>
+          <li data-at="12.25">A call bar opens at the bottom and counts down from 5. Click <strong>Dial Now</strong> to skip the wait, or <strong>Cancel</strong> to stop.</li>
+          <li data-at="15.85">Otto opens beside the call, so you can ask about the contact or their deals while you talk.</li>
+          <li data-at="19.95">The bar shows the call's status and a timer. Click <strong>Hang Up</strong> to end the call.</li>
+          <li data-at="24.45">After the call, add a note and pick the outcome.</li>
+          <li data-at="28.25">Click <strong>Log Call</strong> to save it.</li>
+          <li data-at="31.55">Logged calls show on the contact's timeline.</li>
+        </ol>
+        <figcaption>Real screens from a demo account, with a made-up contact. Private details are blurred, and the pointer is drawn in to show where to click. The test call in this video was not answered, so the bar reads Connecting until Hang Up.</figcaption>
+      </figure>
+      <div class="rest">
+        <h3>What's New</h3>
+        <ul class="points">
+          <li><strong>Your own business number.</strong> Contacts see your Buildout number when you call, so your personal cell stays private. If you would rather show your own cell, you can choose that during setup.</li>
+          <li><strong>One place to log the call.</strong> When you hang up, add notes, an outcome and a related deal, then click Log Call. The call is saved to the contact's timeline.</li>
+          <li><strong>Callbacks reach your phone.</strong> When someone calls your Buildout number back, it rings the cell or desk phone you verified. Calls from your contacts are logged for you.</li>
+          <li><strong>Call through a list.</strong> Pick a group of contacts or a listing's inquiries and work through them one call after another.</li>
+        </ul>
+        <figure class="shot">
+          <button type="button" class="zoom" title="Click to enlarge"><img src="shots/calling-list.jpg" width="910" height="232" loading="lazy" alt="The call bar during a list: Calling Dayne D'Amore, a countdown, a Dial Now button, and Skip and End session controls."></button>
+          <figcaption>Calling through a list, with a countdown before each call. Click to enlarge.</figcaption>
+        </figure>
+        <h3>Set Up Your Number</h3>
+        <p class="sub">You do this one time, and it takes a few minutes. Have your cell phone nearby.</p>
+        <figure class="shot">
+          <video src="shots/dialer-setup.mp4" poster="shots/dialer-setup-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Setting up the Buildout Dialer: the Get started button on the Buildout Dialer row in Profile Settings, the What to expect screen, choosing area code 854, allowing the microphone and verifying a cell number, the review screen with the 911 notice and Activate dialer, the Confirm your number screen, and the finished row showing the number as Active."></video>
+          <ol class="cues">
+            <li data-at="0">In <strong>Profile Settings</strong>, select <strong>Integrations</strong>. On the Buildout Dialer row, click <strong>Get started</strong>.</li>
+            <li data-at="4.65">The first screen shows the three steps. Click <strong>Get started</strong>.</li>
+            <li data-at="8.95">Search by city or area code, pick an area code and click <strong>Next</strong>. Buildout gives you a number in it.</li>
+            <li data-at="13.35">Click <strong>Allow microphone</strong> so you can talk from your computer. Then enter your cell and click <strong>Send code</strong>.</li>
+            <li data-at="18.65">Type in the code you get by text. Your cell shows Verified. Click <strong>Continue</strong>.</li>
+            <li data-at="24.25">Check your choices, tick the 911 notice and click <strong>Activate dialer</strong>.</li>
+            <li data-at="30.25">If you chose to show your own number, Buildout calls your cell. Enter the code on the screen when the call asks for it.</li>
+            <li data-at="35.95">When your number is confirmed, click <strong>Done</strong>.</li>
+            <li data-at="39.55">The Buildout Dialer row now shows your number as Active.</li>
+          </ol>
+          <figcaption>A real setup in a demo account. Phone numbers, codes and the email address are blurred, and the pointer is drawn in to show where to click.</figcaption>
+        </figure>
+        <ol class="steps">
+          <li>Open <strong>Profile Settings</strong>, select <strong>Integrations</strong> and go to <strong>Buildout Dialer</strong>. Click <strong>Get started</strong>.</li>
+          <li><strong>Your number.</strong> Search by city or area code and pick an area code. Buildout gives you a number in that area code, and that is the number your contacts see when you call.</li>
+          <li><strong>Where calls ring.</strong> Click <strong>Allow microphone</strong> so you can talk from your computer. Then enter your cell number, click <strong>Send code</strong> and type in the code you get by text. If you cannot get a text, click <strong>Call me instead</strong>.</li>
+          <li><strong>Your number or your cell.</strong> Under your verified cell, the <strong>Display my own number</strong> box decides what contacts see. Tick it to show your own cell on calls you make, or clear it to show your Buildout number. With it ticked, calls back to you are not tracked in Buildout.</li>
+          <li><strong>Review &amp; activate.</strong> Check your choices, tick the box that says you understand the dialer cannot call 911, and click <strong>Activate dialer</strong>.</li>
+          <li><strong>Confirm your number.</strong> If you chose to show your own number, Buildout calls your cell right away. Enter the code from the screen when the call asks for it, and stay on the page until it is confirmed.</li>
+        </ol>
+        <p class="note"><strong>Good to know.</strong> You can skip your cell and finish it later. Until you verify it, people who call your Buildout number back will hear that you are unavailable. To change your number or the phone that rings, click <strong>Edit</strong> on the Buildout Dialer row.</p>
+        <h3>Make a Call</h3>
+        <ol class="steps">
+          <li>Open a contact and click any phone number. You can also open the <strong>Call</strong> tab in Log Activity and click <strong>Call</strong>.</li>
+          <li>A call bar opens at the bottom of the page and counts down from 5. Click <strong>Dial Now</strong> to skip the wait, the pause button to hold, or <strong>Cancel</strong> to stop.</li>
+          <li>Talk through your computer or headset. The bar shows the call's status and a timer. Click the microphone button to mute, and <strong>Hang Up</strong> when you are done.</li>
+          <li>Add your notes, pick an outcome (Connected, No Answer, Left Voicemail or Bad Number) and a related deal, then click <strong>Log Call</strong>.</li>
+          <li>To call a group, select contacts on the Contacts page and click <strong>Call this list</strong>.</li>
+        </ol>
+        <p class="note"><strong>Good to know.</strong> Calling works in Chrome or Edge on your computer, and a headset gives the best sound. Stay on the page during a call, because leaving it ends the call. Contacts with no phone number or marked Do Not Call are skipped in a list.</p>
+        <p class="note"><strong>For company admins.</strong> Verify your firm under <strong>Company Settings</strong>, <strong>Dialer</strong>, so your company name can show on caller ID. Approval can take a few days to a few weeks. Your team can call while you wait.</p>
+        <p class="more"><a href="https://help.buildout.com/bos/en/articles/19024877-making-calls-with-the-buildout-dialer">Read the help article</a></p>
+      </div>
+      <button type="button" class="expand">Read More</button>
+    </article>
+
+    <article class="post" id="ai-retail-maps" data-tags="marketing ai">
+      <div class="meta">
+        <span class="pill pill-new">New</span>
+        <time datetime="2026-12">December 2026</time>
+      </div>
+      <h2><a href="#ai-retail-maps">AI Retail Maps: Build a Map Once, Use It Everywhere</a></h2>
+      <p class="intro">Retail maps now live on the listing, not inside a single document. Build one on the Maps tab, ask Otto to add what is nearby, put real retailer logos on the bubbles and style them your way, then drop it into any document or export it as an image.</p>
+      <figure class="shot">
+        <video src="shots/retail-map.mp4" poster="shots/retail-map-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Building a retail map: clicking New Map on a deal, asking Otto to add the nearest grocery stores, adding a store by name with Search, using Find Logo to put its logo on the bubble, turning on a colored header, and setting a blue border on every bubble in Bubble Styles."></video>
+        <ol class="cues">
+          <li data-at="0">On a deal, open <strong>Maps</strong> and click <strong>New Map</strong>.</li>
+          <li data-at="3.45">The map opens on the property.</li>
+          <li data-at="5.05">Click <strong>Otto</strong> and pick a suggestion, or type what you want.</li>
+          <li data-at="9.55">Otto searches nearby places.</li>
+          <li data-at="13.15">Each store gets a labeled bubble, and Otto lists the distances.</li>
+          <li data-at="20.85">Add any store by name: open <strong>Search</strong>, type the name, press Enter and click a result.</li>
+          <li data-at="27.35">Click the new bubble, then click <strong>Find Logo</strong>.</li>
+          <li data-at="30.05">Pick the logo you want. It replaces the name on the bubble.</li>
+          <li data-at="36.15">Turn on <strong>Header</strong> for a colored label above the logo.</li>
+          <li data-at="41.6">To restyle every bubble at once, open <strong>Settings</strong>, then <strong>Bubble Styles</strong>.</li>
+          <li data-at="46.05">Choose a border and pick its color.</li>
+          <li data-at="51.45">Every bubble on the map updates together.</li>
+        </ol>
+        <figcaption>Real screens from a demo account. Private details are blurred, and the pointer is drawn in to show where to click.</figcaption>
+      </figure>
+      <div class="rest">
+        <h3>What's New</h3>
+        <ul class="points">
+          <li><strong>Otto does the legwork.</strong> Ask for the nearest grocery stores or big box retailers and Otto places them, with distances from your property.</li>
+          <li><strong>Logos you only add once.</strong> Use Find Logo to pull a retailer's logo from its website, or upload one. Buildout reuses it every time that retailer appears.</li>
+          <li><strong>Bubbles styled your way.</strong> Give a bubble a colored header, or set the border, color, shadow and tail for every bubble at once in Bubble Styles.</li>
+          <li><strong>Reuse it anywhere.</strong> Embed the same map in as many documents as you need. Edit the map and your documents update.</li>
+          <li><strong>Images in two clicks.</strong> Export a PNG for emails, listing sites or social posts.</li>
+          <li><strong>More than retailers.</strong> Add drive times, distance rings, text, images and a 3D aerial view.</li>
+        </ul>
+        <h3>How to Use It</h3>
+        <ol class="steps">
+          <li>Open a listing, click <strong>Maps</strong> in the left menu, then click <strong>New Map</strong>.</li>
+          <li>Click <strong>Otto</strong> and pick a suggestion, such as <strong>Add the nearest grocery stores</strong>, or type your own request.</li>
+          <li>Use <strong>Search</strong> to add a specific place: type the name, press Enter and click a result.</li>
+          <li>Click a bubble, click <strong>Find Logo</strong> and pick the logo. Turn on <strong>Header</strong> for a colored label.</li>
+          <li>Open <strong>Settings</strong> to choose the map type and style, then <strong>Bubble Styles</strong> to set the border, shadow and tail for every bubble.</li>
+          <li>Add the map to a document, or export it as an image.</li>
+        </ol>
+        <p class="note"><strong>Good to know.</strong> You can still build a map from inside a document, so nothing you do today goes away. Always review what Otto adds before you share a map. Some retailers block the automatic logo search. If Find Logo comes back empty, upload the logo to the bubble yourself.</p>
+        <p class="more"><a href="https://help.buildout.com/bos/en/articles/19006861-ai-powered-retail-maps-build-style-and-share-property-maps">Read the help article</a></p>
+      </div>
+      <button type="button" class="expand">Read More</button>
+    </article>
+
+    <article class="post" id="calendar-sync" data-tags="calendar deals">
+      <div class="meta">
+        <span class="pill pill-new">New</span>
+        <time datetime="2026-12">December 2026</time>
+      </div>
+      <h2><a href="#calendar-sync">Calendar Sync: Critical Dates on Google or Outlook</a></h2>
+      <p class="intro">The critical dates on your deals now show up on the calendar you already use. Change a date in Buildout and your calendar follows, so you never enter it twice.</p>
+      <figure class="shot">
+        <video src="shots/calendar-sync.mp4" poster="shots/calendar-sync-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Setting up calendar sync: Profile Settings, Integrations, the Calendar Integration section with Continue with Google and Sign In with Microsoft, then a deal's Planner and the Add Critical Date form."></video>
+        <ol class="cues">
+          <li data-at="0">Open <strong>Profile Settings</strong>, then <strong>Integrations</strong>.</li>
+          <li data-at="2.9">Under <strong>Calendar Integration</strong>, connect Google or Outlook.</li>
+          <li data-at="8.65">Critical dates live in each deal's Planner. Click <strong>Add critical date</strong>.</li>
+          <li data-at="12.05">Pick the type and date and save. From the day you connect, it goes to your calendar.</li>
+        </ol>
+        <figcaption>Real screens from a demo account. Private details are blurred, and the pointer is drawn in to show where to click. The calendar itself is not shown.</figcaption>
+      </figure>
+      <div class="rest">
+        <h3>What's New</h3>
+        <ul class="points">
+          <li><strong>Your deals only.</strong> You get dates from deals where you are a broker or a collaborator.</li>
+          <li><strong>Always current.</strong> Add or change a critical date in Buildout and your calendar updates.</li>
+          <li><strong>Out of your way.</strong> Dates arrive as all-day events marked Free, so they never block your availability.</li>
+          <li><strong>No clutter from dead deals.</strong> Dates on Dead or Lost deals stay off your calendar.</li>
+        </ul>
+        <h3>How to Use It</h3>
+        <ol class="steps">
+          <li>Click your profile photo and open <strong>Profile Settings</strong>.</li>
+          <li>Select <strong>Integrations</strong>.</li>
+          <li>Under <strong>Calendar Integration</strong>, click <strong>Continue with Google</strong> or <strong>Sign In with Microsoft</strong> and approve access.</li>
+        </ol>
+        <p class="note"><strong>Good to know.</strong> The sync runs one way, from Buildout to your calendar. Edits you make in Google or Outlook do not come back, so change critical dates in Buildout. Dates sync from the day you connect, so past dates do not appear. Email and calendar must use the same provider.</p>
+        <p class="more"><a href="https://help.buildout.com/bos/en/articles/19024823-sync-critical-dates-to-your-google-or-outlook-calendar">Read the help article</a></p>
+      </div>
+      <button type="button" class="expand">Read More</button>
+    </article>
+
+    <article class="post" id="pipeline-forecast" data-tags="deals">
+      <div class="meta">
+        <span class="pill pill-new">New</span>
+        <time datetime="2026-12">December 2026</time>
+      </div>
+      <h2><a href="#pipeline-forecast">Pipeline and Commission Forecasts on Your Deals</a></h2>
+      <p class="intro">The top of your Deals list now answers the question every broker asks: what is my pipeline worth? Two forecasts update as you filter and search.</p>
+      <figure class="shot">
+        <video src="shots/deals-forecast.mp4" poster="shots/deals-forecast-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="The Deals list: Pipeline Forecast and Commission Forecast in the header for you and the brokerage, totals on each stage, and the totals changing as the list is searched."></video>
+        <ol class="cues">
+          <li data-at="0">Deals opens with your Pipeline Forecast and Commission Forecast, for you and the brokerage.</li>
+          <li data-at="4.6">Each stage has its own totals. Yours is your take-home, after your split.</li>
+          <li data-at="9.75">Search or filter, and the totals follow what is on screen.</li>
+          <li data-at="18.15">Narrow it to one deal to see just that deal.</li>
+        </ol>
+        <figcaption>Real screens from a demo account. Private details are blurred, and the pointer is drawn in to show where to click.</figcaption>
+      </figure>
+      <div class="rest">
+        <h3>What's New</h3>
+        <ul class="points">
+          <li><strong>Pipeline Forecast.</strong> The commission on your open deals. Closed and Lost deals are left out.</li>
+          <li><strong>Commission Forecast.</strong> Your gross commission before your split, and the firm's commission less outside brokers.</li>
+          <li><strong>You and Brokerage, side by side.</strong> Each forecast shows your figure next to the brokerage's.</li>
+          <li><strong>Totals on every stage.</strong> Each stage column carries its own totals.</li>
+          <li><strong>Follows your filters.</strong> Narrow the list by stage, property type or team member and both forecasts recalculate.</li>
+        </ul>
+        <h3>How to Use It</h3>
+        <ol class="steps">
+          <li>In the left sidebar, click <strong>Deals</strong>, then <strong>All Deals</strong>.</li>
+          <li>Read both forecasts in the header at the top of the list.</li>
+          <li>Filter or search to see the forecast for one stage, property type or broker.</li>
+        </ol>
+        <p class="note"><strong>Good to know.</strong> You see Brokerage only if you have permission. Ask Otto "What's my weighted pipeline?" for the same totals. Admins choose weighted or unweighted under <strong>Company Settings</strong>, <strong>Pipeline</strong>. Commissions paid to outside brokers are left out either way.</p>
+        <p class="more"><a href="https://help.buildout.com/bos/en/articles/18573066-finding-and-filtering-your-deals">Read the help article</a></p>
+      </div>
+      <button type="button" class="expand">Read More</button>
+    </article>
+
+    <p class="empty" id="empty" hidden>No updates match. Clear the search or untick a category.</p>
+    <p class="foot">More releases are added here as they ship.</p>
+  </main>
+
+  <aside class="rail-col" aria-label="Filter updates">
+    <div class="rail">
+      <div class="search">
+        <label class="sr" for="q">Search updates</label>
+        <input type="search" id="q" name="q" placeholder="Search updates" autocomplete="off">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg>
+      </div>
+      <fieldset>
+        <legend>Categories</legend>
+        <div class="checks">
+          <label class="check"><input type="checkbox" id="f-ai" value="ai"> AI</label>
+          <label class="check"><input type="checkbox" id="f-calendar" value="calendar"> Calendar</label>
+          <label class="check"><input type="checkbox" id="f-calling" value="calling"> Calling</label>
+          <label class="check"><input type="checkbox" id="f-contacts" value="contacts"> Contacts</label>
+          <label class="check"><input type="checkbox" id="f-deals" value="deals"> Deals</label>
+          <label class="check"><input type="checkbox" id="f-marketing" value="marketing"> Marketing</label>
+          <label class="check"><input type="checkbox" id="f-valuations" value="valuations"> Valuations</label>
+        </div>
+      </fieldset>
+      <p id="count" aria-live="polite">5 updates</p>
+      <button type="button" id="clear" hidden>Clear Filters</button>
+    </div>
+  </aside>
+</div>
+
+<dialog id="viewer" aria-label="Enlarged screenshot">
+  <button type="button" id="viewer-close">Close</button>
+  <img id="viewer-img" alt="">
+</dialog>
+
+<script>
+(function () {
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
+  var posts = Array.prototype.slice.call(document.querySelectorAll('.post'));
+
+  /* Read More: each card opens and closes on its own. */
+  function setOpen(post, open) {
+    var rest = post.querySelector('.rest');
+    var btn = post.querySelector('.expand');
+    post.classList.toggle('open', open);
+    rest.inert = !open;
+    btn.textContent = open ? 'Show Less' : 'Read More';
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  posts.forEach(function (post) {
+    setOpen(post, false);
+    post.querySelector('.expand').addEventListener('click', function () {
+      var open = !post.classList.contains('open');
+      setOpen(post, open);
+      if (!open) post.scrollIntoView({ block: 'nearest' });
+    });
+  });
+  /* A link to one release (the page address ending in its name) opens that card. */
+  function openFromHash() {
+    var id = location.hash.slice(1);
+    var post = id && document.getElementById(id);
+    if (post && post.classList.contains('post')) setOpen(post, true);
+  }
+  addEventListener('hashchange', openFromHash);
+  openFromHash();
+
+  /* Pictures open larger. A click anywhere on the enlarged picture, Close or the backdrop closes it. */
+  var viewer = document.getElementById('viewer');
+  var viewerImg = document.getElementById('viewer-img');
+  each(document.querySelectorAll('.zoom'), function (b) {
+    b.addEventListener('click', function () {
+      var im = b.querySelector('img');
+      viewerImg.src = im.currentSrc || im.src;
+      viewerImg.alt = im.alt;
+      if (viewer.showModal) viewer.showModal();
+    });
+  });
+  viewer.addEventListener('click', function () { viewer.close(); });
+
+  /* Videos play while they are on screen, unless the viewer asked for less motion. */
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
+        else e.target.pause();
+      });
+    }, { threshold: 0.5 });
+    each(document.querySelectorAll('.shot video'), function (v) { io.observe(v); });
+  }
+
+  /* Step captions: a video's cue list becomes numbered buttons plus the current step in words. */
+  each(document.querySelectorAll('.shot'), function (fig) {
+    var video = fig.querySelector('video');
+    var list = fig.querySelector('.cues');
+    if (!video || !list) return;
+    var cues = Array.prototype.map.call(list.children, function (li) {
+      return { at: parseFloat(li.getAttribute('data-at')) || 0, text: li.textContent, html: li.innerHTML };
+    });
+    var bar = document.createElement('div');
+    bar.className = cues.length > 6 ? 'cue cue-many' : 'cue';
+    var steps = document.createElement('div');
+    steps.className = 'cue-steps';
+    var text = document.createElement('p');
+    text.className = 'cue-text';
+    var buttons = cues.map(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = i + 1;
+      b.setAttribute('aria-label', 'Go to step ' + (i + 1) + ': ' + c.text);
+      b.addEventListener('click', function () { video.currentTime = c.at + 0.05; });
+      steps.appendChild(b);
+      return b;
+    });
+    bar.appendChild(steps);
+    bar.appendChild(text);
+    list.parentNode.insertBefore(bar, list);
+    var shown = -1;
+    function sync() {
+      var n = 0;
+      cues.forEach(function (c, i) { if (video.currentTime >= c.at) n = i; });
+      if (n === shown) return;
+      shown = n;
+      text.innerHTML = cues[n].html;
+      buttons.forEach(function (b, i) {
+        if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      });
+    }
+    video.addEventListener('timeupdate', sync);
+    video.addEventListener('seeked', sync);
+    sync();
+  });
+
+  /* Search and category filters */
+  var q = document.getElementById('q');
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.rail input[type="checkbox"]'));
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var clear = document.getElementById('clear');
+
+  function apply() {
+    var term = q.value.trim().toLowerCase();
+    var on = boxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+    var shown = 0;
+    posts.forEach(function (p) {
+      var tags = p.getAttribute('data-tags').split(' ');
+      var tagOk = !on.length || on.some(function (t) { return tags.indexOf(t) > -1; });
+      var textOk = !term || p.textContent.toLowerCase().indexOf(term) > -1;
+      p.hidden = !(tagOk && textOk);
+      if (!p.hidden) shown++;
+    });
+    count.textContent = shown === 1 ? '1 update' : shown + ' updates';
+    empty.hidden = shown !== 0;
+    clear.hidden = !(term || on.length);
+  }
+
+  q.addEventListener('input', apply);
+  boxes.forEach(function (b) { b.addEventListener('change', apply); });
+  clear.addEventListener('click', function () {
+    q.value = '';
+    boxes.forEach(function (b) { b.checked = false; });
+    apply();
+    q.focus();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
