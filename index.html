@@ -28,6 +28,7 @@
   --on-accent: oklch(97.61% 0.01 304.14);
   --select: oklch(42.18% 0.17 265.37);
   --hero: oklch(28.68% 0.08 266.97);
+  --hero-glow: oklch(41% 0.11 266.97);
   --hero-ink: oklch(97.05% 0.01 254.6);
   --hero-soft: oklch(88.47% 0.05 252.67);
   --roll-bg: oklch(96.23% 0.06 95.13);
@@ -50,6 +51,7 @@
     --on-accent: oklch(28.35% 0.14 298.99);
     --select: oklch(81.36% 0.09 249.96);
     --hero: oklch(28.68% 0.08 266.97);
+  --hero-glow: oklch(41% 0.11 266.97);
     --hero-ink: oklch(97.05% 0.01 254.6);
     --hero-soft: oklch(88.47% 0.05 252.67);
     --roll-bg: oklch(28.1% 0.08 44.41);
@@ -71,6 +73,7 @@
   --on-accent: oklch(28.35% 0.14 298.99);
   --select: oklch(81.36% 0.09 249.96);
   --hero: oklch(28.68% 0.08 266.97);
+  --hero-glow: oklch(41% 0.11 266.97);
   --hero-ink: oklch(97.05% 0.01 254.6);
   --hero-soft: oklch(88.47% 0.05 252.67);
   --roll-bg: oklch(28.1% 0.08 44.41);
@@ -151,6 +154,34 @@ h3 { margin: 24px 0 8px; font-size: 17px; font-weight: 700; }
 .zoom { display: block; width: 100%; padding: 0; border: 0; border-radius: 8px; background: none; cursor: zoom-in; }
 .zoom img, .shot video { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
 figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
+
+/* Title card: each video starts behind a card that names what it shows, over a real screen from that video set in a
+   plain browser window. It stays a few seconds once the video is on screen, then fades and the video plays.
+   Every size follows the width of the video (cqw), so the card looks the same on a phone. */
+.stage { position: relative; container-type: inline-size; border-radius: 8px; overflow: hidden; }
+.titlecard { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 100%; padding: 4.4cqw 0 0; border: 0; background: radial-gradient(95cqw 62cqw at 50% 108%, var(--hero-glow) 0%, var(--hero) 72%); color: var(--hero-ink); font: inherit; text-align: center; cursor: pointer; overflow: hidden; transition: opacity 0.4s ease; }
+.titlecard[hidden] { display: none; }
+.titlecard.gone { opacity: 0; pointer-events: none; }
+.tc-pill { display: inline-flex; align-items: center; gap: 0.55em; padding: 0.32em 0.8em 0.32em 0.42em; border-radius: 6px; background: oklch(100% 0 0 / 0.14); font-size: clamp(10px, 1.9cqw, 13px); line-height: 1.3; font-weight: 600; }
+.tc-pill svg { flex: none; width: 1.55em; height: 1.55em; }
+.tc-tri { fill: var(--hero); }
+.tc-dot { opacity: 0.55; }
+.tc-title { margin-top: 1.9cqw; padding: 0 5cqw; font-size: clamp(15px, 4cqw, 28px); line-height: 1.18; font-weight: 700; text-wrap: balance; }
+.tc-win { flex: none; width: 76cqw; margin-top: 3.6cqw; border-radius: 1.5cqw 1.5cqw 0 0; background: #fff; box-shadow: 0 2cqw 7cqw oklch(0% 0 0 / 0.5); overflow: hidden; }
+.tc-bar { position: relative; display: flex; align-items: center; gap: 0.85cqw; height: 3.7cqw; padding: 0 1.6cqw; background: #eceef2; border-bottom: 1px solid #dde1e7; }
+.tc-bar i { width: 1.25cqw; height: 1.25cqw; border-radius: 50%; background: #c3c8d1; }
+.tc-url { position: absolute; left: 50%; top: 50%; width: 34cqw; height: 2.2cqw; margin: -1.1cqw 0 0 -17cqw; border-radius: 0.8cqw; background: #fff; color: #5d6676; font-size: 1.35cqw; line-height: 2.2cqw; text-align: center; }
+.tc-win img { display: block; width: 100%; height: auto; }
+/* The close-up: one detail cut from a real frame of the same video, shown larger in front of the window. */
+.tc-detail { position: absolute; right: 4.5cqw; bottom: 5cqw; width: 40cqw; border-radius: 1.4cqw; background: #fff; box-shadow: 0 1.6cqw 5cqw oklch(0% 0 0 / 0.5), 0 0 0 0.3cqw oklch(100% 0 0 / 0.9); overflow: hidden; }
+.tc-detail img { display: block; width: 100%; height: auto; }
+/* A small arrival once the card is on screen. Without it (reduced motion, no script) the card simply sits at rest. */
+.tc-win, .tc-detail { transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tc-detail { transition-delay: 0.18s; }
+.titlecard.wait .tc-win { transform: translateY(2.4cqw); }
+.titlecard.wait .tc-detail { transform: translateY(3cqw) scale(0.93); }
+@media (prefers-reduced-motion: reduce) { .titlecard, .tc-win, .tc-detail { transition: none; } }
+@container (max-width: 460px) { .tc-url { color: transparent; } }
 
 /* Step captions under a video: numbered steps you can click to jump, and the current step in words */
 .cues { margin: 12px 0 0; padding-left: 24px; display: flex; flex-direction: column; gap: 6px; }
@@ -271,7 +302,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#property-valuations">Property Valuations From Your Rent Roll and <span class="nb">T-12</span></a></h2>
       <p class="intro">Before a pitch, you need a price you can explain to the owner. Buildout can now value a multifamily or self storage property from the documents you already have. Every number is backed by your documents and current market data.</p>
-      <figure class="shot">
+      <figure class="shot" data-area="Valuations" data-card="Price a Deal From Its Rent Roll and T-12" data-card-img="shots/valuation-card.jpg" data-card-detail="shots/valuation-detail.jpg" data-card-detail-w="40">
         <video src="shots/valuation.mp4" poster="shots/valuation-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="One valuation from start to finish: opening the deal, clicking Valuation in the deal menu, clicking Value this property, choosing a Lite valuation, adding the rent roll and T-12 from the deal's files, running it, then the value range, prices, rents, income, expenses and how the range was worked out."></video>
         <ol class="cues">
           <li data-at="0">Open the deal from your Deals list.</li>
@@ -322,7 +353,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#calling">Call Your Contacts From Buildout</a></h2>
       <p class="intro">Click a phone number and the call goes out through your browser. There is nothing to install, and every call you log lands on the contact's timeline.</p>
-      <figure class="shot">
+      <figure class="shot" data-area="Calling" data-card="Call Your Contacts From Buildout" data-card-img="shots/calling-card.jpg" data-card-detail="shots/calling-detail.jpg" data-card-detail-w="42">
         <video src="shots/calling.mp4" poster="shots/calling-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Calling from a contact: the phone number with a Dial tooltip, the Call button on the Call tab, the call bar counting down from 5 with Dial Now and Cancel, the Otto panel opening beside the call, the call bar showing Connecting with a timer, a microphone button and Hang Up, then a note and the No Answer outcome with the Log Call button, and a logged call on the contact's timeline."></video>
         <ol class="cues">
           <li data-at="0">Open a contact.</li>
@@ -351,7 +382,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
         </figure>
         <h3>Set Up Your Number</h3>
         <p class="sub">You do this one time, and it takes a few minutes. Have your cell phone nearby.</p>
-        <figure class="shot">
+        <figure class="shot" data-area="Calling" data-card="Set Up Your Buildout Number" data-card-img="shots/dialer-setup-card.jpg">
           <video src="shots/dialer-setup.mp4" poster="shots/dialer-setup-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Setting up the Buildout Dialer: the Get started button on the Buildout Dialer row in Profile Settings, the What to expect screen, choosing area code 854, allowing the microphone and verifying a cell number, the review screen with the 911 notice and Activate dialer, the Confirm your number screen, and the finished row showing the number as Active."></video>
           <ol class="cues">
             <li data-at="0">In <strong>Profile Settings</strong>, select <strong>Integrations</strong>. On the Buildout Dialer row, click <strong>Get started</strong>.</li>
@@ -397,7 +428,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#ai-retail-maps">AI Retail Maps: Build a Map Once, Use It Everywhere</a></h2>
       <p class="intro">Retail maps now live on the listing, not inside a single document. Build one on the Maps tab, ask Otto to add what is nearby, put real retailer logos on the bubbles and style them your way, then drop it into any document or export it as an image.</p>
-      <figure class="shot">
+      <figure class="shot" data-area="Marketing" data-card="Build a Retail Map Once, Use It Everywhere" data-card-detail="shots/retail-map-detail.jpg" data-card-detail-w="36">
         <video src="shots/retail-map.mp4" poster="shots/retail-map-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Building a retail map: clicking New Map on a deal, asking Otto to add the nearest grocery stores, adding a store by name with Search, using Find Logo to put its logo on the bubble, turning on a colored header, and setting a blue border on every bubble in Bubble Styles."></video>
         <ol class="cues">
           <li data-at="0">On a deal, open <strong>Maps</strong> and click <strong>New Map</strong>.</li>
@@ -447,7 +478,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#calendar-sync">Calendar Sync: Critical Dates on Google or Outlook</a></h2>
       <p class="intro">The critical dates on your deals now show up on the calendar you already use. Change a date in Buildout and your calendar follows, so you never enter it twice.</p>
-      <figure class="shot">
+      <figure class="shot" data-area="Calendar" data-card="Critical Dates on Google or Outlook" data-card-img="shots/calendar-sync-card.jpg" data-card-detail="shots/calendar-sync-detail.jpg" data-card-detail-w="34">
         <video src="shots/calendar-sync.mp4" poster="shots/calendar-sync-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Setting up calendar sync: Profile Settings, Integrations, the Calendar Integration section with Continue with Google and Sign In with Microsoft, then a deal's Planner and the Add Critical Date form."></video>
         <ol class="cues">
           <li data-at="0">Open <strong>Profile Settings</strong>, then <strong>Integrations</strong>.</li>
@@ -484,7 +515,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#pipeline-forecast">Pipeline and Commission Forecasts on Your Deals</a></h2>
       <p class="intro">The top of your Deals list now answers the question every broker asks: what is my pipeline worth? Two forecasts update as you filter and search.</p>
-      <figure class="shot">
+      <figure class="shot" data-area="Deals" data-card="Your Pipeline and Commission Forecasts" data-card-detail="shots/deals-forecast-detail.jpg" data-card-detail-w="46">
         <video src="shots/deals-forecast.mp4" poster="shots/deals-forecast-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="The Deals list: Pipeline Forecast and Commission Forecast in the header for you and the brokerage, totals on each stage, and the totals changing as the list is searched."></video>
         <ol class="cues">
           <li data-at="0">Deals opens with your Pipeline Forecast and Commission Forecast, for you and the brokerage.</li>
@@ -593,17 +624,97 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
   });
   viewer.addEventListener('click', function () { viewer.close(); });
 
-  /* Videos play while they are on screen, unless the viewer asked for less motion. */
+  /* Videos play while they are on screen, unless the viewer asked for less motion.
+     Title cards: a video with data-card on its figure starts behind a card. The card stays HOLD milliseconds once
+     the video is on screen, then the video plays. A click on the card, or on a step button, starts it at once.
+     With reduced motion nothing plays by itself, so the card stays until it is clicked. */
+  var HOLD = 3500;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!calm && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function () {}); }
-        else e.target.pause();
-      });
-    }, { threshold: 0.5 });
-    each(document.querySelectorAll('.shot video'), function (v) { io.observe(v); });
+  function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  function clock(sec) {
+    sec = Math.round(sec);
+    var m = Math.floor(sec / 60), r = sec % 60;
+    return m ? m + ' min' + (r ? ' ' + r + ' sec' : '') : r + ' sec';
   }
+  var io = !calm && 'IntersectionObserver' in window && new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var v = e.target, st = v._card;
+      if (e.isIntersecting) {
+        if (!st || st.started) play(v);
+        else if (!st.timer) { st.card.classList.remove('wait'); st.timer = setTimeout(st.begin, HOLD); }
+      } else {
+        if (st && st.timer) { clearTimeout(st.timer); st.timer = null; }
+        v.pause();
+      }
+    });
+  }, { threshold: 0.5 });
+  each(document.querySelectorAll('.shot video'), function (video) {
+    var fig = video.parentNode;
+    var title = fig.getAttribute('data-card');
+    if (title) {
+      var stage = document.createElement('div');
+      stage.className = 'stage';
+      fig.insertBefore(stage, video);
+      stage.appendChild(video);
+      var card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'titlecard';
+      card.setAttribute('aria-label', 'Play video: ' + title);
+      var pill = document.createElement('span');
+      pill.className = 'tc-pill';
+      pill.innerHTML = '<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="currentColor"/><path class="tc-tri" d="M14.5 11.5v13l10.5-6.5z"/></svg>';
+      var area = document.createElement('span');
+      area.textContent = fig.getAttribute('data-area') || 'New';
+      var len = document.createElement('span');
+      len.className = 'tc-len';
+      pill.appendChild(area);
+      pill.appendChild(len);
+      var name = document.createElement('span');
+      name.className = 'tc-title';
+      name.textContent = title;
+      /* A real screen from this video, framed as a browser window. data-card-img names the screen; without it the
+         video's own cover picture is used. */
+      var win = document.createElement('span');
+      win.className = 'tc-win';
+      win.innerHTML = '<span class="tc-bar"><i></i><i></i><i></i><span class="tc-url">buildout.com</span></span>';
+      var im = document.createElement('img');
+      im.alt = '';
+      im.src = fig.getAttribute('data-card-img') || video.poster;
+      win.appendChild(im);
+      card.appendChild(pill);
+      card.appendChild(name);
+      card.appendChild(win);
+      var det = fig.getAttribute('data-card-detail');
+      if (det) {
+        var lens = document.createElement('span');
+        lens.className = 'tc-detail';
+        lens.style.width = (parseFloat(fig.getAttribute('data-card-detail-w')) || 40) + 'cqw';
+        var di = document.createElement('img');
+        di.alt = '';
+        di.src = det;
+        lens.appendChild(di);
+        card.appendChild(lens);
+      }
+      if (io) card.classList.add('wait');
+      stage.appendChild(card);
+      var showLen = function () { if (isFinite(video.duration) && video.duration > 0) len.innerHTML = '<span class="tc-dot">\u00b7</span> ' + clock(video.duration); };
+      showLen();
+      video.addEventListener('loadedmetadata', showLen);
+      var st = { started: false, timer: null, card: card };
+      st.begin = function () {
+        if (st.started) return;
+        st.started = true;
+        clearTimeout(st.timer);
+        st.timer = null;
+        card.classList.add('gone');
+        setTimeout(function () { card.hidden = true; }, 450);
+        play(video);
+      };
+      card.addEventListener('click', st.begin);
+      video._card = st;
+    }
+    if (io) io.observe(video);
+  });
 
   /* Step captions: a video's cue list becomes numbered buttons plus the current step in words. */
   each(document.querySelectorAll('.shot'), function (fig) {
@@ -624,7 +735,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       b.type = 'button';
       b.textContent = i + 1;
       b.setAttribute('aria-label', 'Go to step ' + (i + 1) + ': ' + c.text);
-      b.addEventListener('click', function () { video.currentTime = c.at + 0.05; });
+      b.addEventListener('click', function () { if (video._card) video._card.begin(); video.currentTime = c.at + 0.05; });
       steps.appendChild(b);
       return b;
     });
