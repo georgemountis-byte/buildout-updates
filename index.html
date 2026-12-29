@@ -175,6 +175,7 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 /* The close-up: one detail cut from a real frame of the same video, shown larger in front of the window. */
 .tc-detail { position: absolute; right: 4.5cqw; bottom: 5cqw; width: 40cqw; border-radius: 1.4cqw; background: #fff; box-shadow: 0 1.6cqw 5cqw oklch(0% 0 0 / 0.5), 0 0 0 0.3cqw oklch(100% 0 0 / 0.9); overflow: hidden; }
 .tc-detail img { display: block; width: 100%; height: auto; }
+.tc-detail.tc-center { left: 0; right: 0; bottom: 6cqw; margin-inline: auto; }
 /* A small arrival once the card is on screen. Without it (reduced motion, no script) the card simply sits at rest. */
 .tc-win, .tc-detail { transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .tc-detail { transition-delay: 0.18s; }
@@ -354,7 +355,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#calling">Call Your Contacts From Buildout</a></h2>
       <p class="intro">Click a phone number and the call goes out through your browser. There is nothing to install, and every call you log lands on the contact's timeline.</p>
-      <figure class="shot" data-area="Calling" data-card="Call Your Contacts From Buildout" data-card-img="shots/calling-card.jpg" data-card-detail="shots/calling-detail.jpg" data-card-detail-w="42">
+      <figure class="shot" data-area="Calling" data-card="Call Your Contacts From Buildout" data-card-img="shots/calling-card-2.jpg" data-card-detail="shots/calling-detail-2.jpg" data-card-detail-w="60" data-card-detail-pos="center">
         <video src="shots/calling.mp4" poster="shots/calling-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Calling from a contact: the phone number with a Dial tooltip, the Call button on the Call tab, the call bar counting down from 5 with Dial Now and Cancel, the Otto panel opening beside the call, the call bar showing Connecting with a timer, a microphone button and Hang Up, then a note and the No Answer outcome with the Log Call button, and a logged call on the contact's timeline."></video>
         <ol class="cues">
           <li data-at="0">Open a contact.</li>
@@ -688,7 +689,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       var det = fig.getAttribute('data-card-detail');
       if (det) {
         var lens = document.createElement('span');
-        lens.className = 'tc-detail';
+        lens.className = 'tc-detail' + (fig.getAttribute('data-card-detail-pos') === 'center' ? ' tc-center' : '');
         lens.style.width = (parseFloat(fig.getAttribute('data-card-detail-w')) || 40) + 'cqw';
         var di = document.createElement('img');
         di.alt = '';
