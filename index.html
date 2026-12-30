@@ -176,13 +176,20 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .tc-detail { position: absolute; right: 4.5cqw; bottom: 5cqw; width: 40cqw; border-radius: 1.4cqw; background: #fff; box-shadow: 0 1.6cqw 5cqw oklch(0% 0 0 / 0.5), 0 0 0 0.3cqw oklch(100% 0 0 / 0.9); overflow: hidden; }
 .tc-detail img { display: block; width: 100%; height: auto; }
 .tc-detail.tc-center { left: 0; right: 0; bottom: 6cqw; margin-inline: auto; }
+/* Scene: in place of one whole screen, a few real pieces cut from the product, set large enough to read.
+   data-card-parts lists them as "file left top width [corner]" in hundredths of the card's width, one per semicolon;
+   top is measured from just under the title, so a title that takes more room on a phone never touches them. */
+.tc-scene { position: relative; display: block; flex: 1 1 auto; align-self: stretch; margin-top: 4.8cqw; pointer-events: none; }
+.tc-part { position: absolute; display: block; border-radius: 1.3cqw; background: #fff; box-shadow: 0 1.4cqw 4.2cqw oklch(0% 0 0 / 0.45); overflow: hidden; transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.45s ease; }
+.tc-part img { display: block; width: 100%; height: auto; }
+.titlecard.wait .tc-part { opacity: 0; transform: translateY(2.6cqw) scale(0.97); }
 /* A small arrival once the card is on screen. Without it (reduced motion, no script) the card simply sits at rest. */
 .tc-win, .tc-detail { transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .tc-detail { transition-delay: 0.18s; }
 .titlecard.wait .tc-win { transform: translateY(2.4cqw); }
 .titlecard.wait .tc-detail { transform: translateY(3cqw) scale(0.93); }
-@media (prefers-reduced-motion: reduce) { .titlecard, .tc-win, .tc-detail { transition: none; } }
-@container (max-width: 460px) { .tc-url { color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .titlecard, .tc-win, .tc-detail, .tc-part { transition: none; } }
+@container (max-width: 460px) { .tc-url { color: transparent; } .tc-scene { margin-top: 2.4cqw; } }
 
 /* Step captions under a video: numbered steps you can click to jump, and the current step in words */
 .cues { margin: 12px 0 0; padding-left: 24px; display: flex; flex-direction: column; gap: 6px; }
@@ -365,7 +372,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#calling">Call Your Contacts From Buildout</a></h2>
       <p class="intro">Click a phone number and the call goes out through your browser. There is nothing to install, and every call you log lands on the contact's timeline.</p>
-      <figure class="shot" data-area="Calling" data-card="Call Your Contacts From Buildout" data-card-img="shots/calling-card-2.jpg" data-card-detail="shots/calling-detail-2.jpg" data-card-detail-w="60" data-card-detail-pos="center">
+      <figure class="shot" data-area="Calling" data-card="Call Your Contacts From Buildout" data-card-parts="shots/calling-part-contact.jpg 4 1.8 34; shots/calling-part-log.jpg 41 0 55; shots/calling-part-bar.jpg 6 29.8 88 1.8" data-card-img="shots/calling-card-2.jpg" data-card-detail="shots/calling-detail-2.jpg" data-card-detail-w="60" data-card-detail-pos="center">
         <video src="shots/calling-2.mp4" poster="shots/calling-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Calling from a contact: the phone number with a Dial tooltip, the Call button on the Call tab, the call bar counting down from 5 with Dial Now and Cancel, the Otto panel opening beside the call, the call bar showing Connecting with a timer, a microphone button and Hang Up, then a note and the No Answer outcome with the Log Call button, and a logged call on the contact's timeline."></video>
         <ol class="cues">
           <li data-at="0">Open a contact.</li>
@@ -695,8 +702,30 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       win.appendChild(im);
       card.appendChild(pill);
       card.appendChild(name);
-      card.appendChild(win);
-      var det = fig.getAttribute('data-card-detail');
+      /* data-card-parts: a scene of real pieces in place of the window and its close-up. */
+      var partList = fig.getAttribute('data-card-parts');
+      if (partList) {
+        var scene = document.createElement('span');
+        scene.className = 'tc-scene';
+        partList.split(';').forEach(function (item, i) {
+          var f = item.replace(/^\s+|\s+$/g, '').split(/\s+/);
+          if (f.length < 4) return;
+          var part = document.createElement('span');
+          part.className = 'tc-part';
+          part.style.left = f[1] + 'cqw';
+          part.style.top = f[2] + 'cqw';
+          part.style.width = f[3] + 'cqw';
+          if (f[4]) part.style.borderRadius = f[4] + 'cqw';
+          part.style.transitionDelay = (i * 0.14) + 's';
+          var pim = document.createElement('img');
+          pim.alt = '';
+          pim.src = f[0];
+          part.appendChild(pim);
+          scene.appendChild(part);
+        });
+        card.appendChild(scene);
+      } else card.appendChild(win);
+      var det = !partList && fig.getAttribute('data-card-detail');
       if (det) {
         var lens = document.createElement('span');
         lens.className = 'tc-detail' + (fig.getAttribute('data-card-detail-pos') === 'center' ? ' tc-center' : '');
