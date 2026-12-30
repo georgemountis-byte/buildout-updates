@@ -190,6 +190,8 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .titlecard.wait .tc-detail { transform: translateY(3cqw) scale(0.93); }
 @media (prefers-reduced-motion: reduce) { .titlecard, .tc-win, .tc-detail, .tc-part { transition: none; } }
 @container (max-width: 460px) { .tc-url { color: transparent; } .tc-scene { margin-top: 2.4cqw; } }
+/* On a phone a long title takes two lines, so the scene is drawn a little smaller to stay inside the card. */
+@container (max-width: 380px) { .tc-scene { transform: scale(0.9); transform-origin: 50% 0; } }
 
 /* Step captions under a video: numbered steps you can click to jump, and the current step in words */
 .cues { margin: 12px 0 0; padding-left: 24px; display: flex; flex-direction: column; gap: 6px; }
@@ -310,7 +312,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#property-valuations">AI Valuations: A Full Underwriting From Your Documents</a></h2>
       <p class="intro">AI Valuations is an automated valuation model (AVM) built for commercial real estate. A proprietary AI model reads your rent roll and T-12, checks them against third-party market data, recent sales and nearby rentals, and prices a multifamily or self storage property. You get a value range and a plain explanation of how it was reached.</p>
-      <figure class="shot" data-area="Valuations" data-card="AI Pricing From Your Rent Roll and T-12" data-card-img="shots/valuation-card-2.jpg" data-card-detail="shots/valuation-detail-2.jpg" data-card-detail-w="40">
+      <figure class="shot" data-area="Valuations" data-card="AI Pricing From Your Rent Roll and T-12" data-card-parts="shots/valuation-part-docs.jpg 4 1.4 61; shots/valuation-part-price.jpg 67 0 29; shots/valuation-part-range.jpg 4 21.6 92">
         <video src="shots/valuation-2.mp4" poster="shots/valuation-poster-2.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="A valuation from start to finish: opening the deal, clicking Valuation in the deal menu, clicking Value this property, adding the rent roll and T-12 from the deal's files, running it, then the value range, rents and rental comps, income, expenses, how the range was worked out, recent sales, the buyer's returns, next steps, and the Low, List and High prices."></video>
         <ol class="cues">
           <li data-at="0">Open the deal from your Deals list.</li>
@@ -372,7 +374,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#calling">Call Your Contacts From Buildout</a></h2>
       <p class="intro">Click a phone number and the call goes out through your browser. There is nothing to install, and every call you log lands on the contact's timeline.</p>
-      <figure class="shot" data-area="Calling" data-card="Call Your Contacts From Buildout" data-card-parts="shots/calling-part-contact.jpg 4 1.8 34; shots/calling-part-log.jpg 41 0 55; shots/calling-part-bar.jpg 6 29.8 88 1.8" data-card-img="shots/calling-card-2.jpg" data-card-detail="shots/calling-detail-2.jpg" data-card-detail-w="60" data-card-detail-pos="center">
+      <figure class="shot" data-area="Calling" data-card="Call Your Contacts From Buildout" data-card-parts="shots/calling-part-contact.jpg 4 1.8 34; shots/calling-part-log.jpg 41 0 55; shots/calling-part-bar.jpg 6 29.8 88 1.8">
         <video src="shots/calling-2.mp4" poster="shots/calling-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Calling from a contact: the phone number with a Dial tooltip, the Call button on the Call tab, the call bar counting down from 5 with Dial Now and Cancel, the Otto panel opening beside the call, the call bar showing Connecting with a timer, a microphone button and Hang Up, then a note and the No Answer outcome with the Log Call button, and a logged call on the contact's timeline."></video>
         <ol class="cues">
           <li data-at="0">Open a contact.</li>
@@ -401,7 +403,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
         </figure>
         <h3>Set Up Your Number</h3>
         <p class="sub">You do this one time, and it takes a few minutes. Have your cell phone nearby.</p>
-        <figure class="shot" data-area="Calling" data-card="Set Up Your Buildout Number" data-card-img="shots/dialer-setup-card.jpg">
+        <figure class="shot" data-area="Calling" data-card="Set Up Your Buildout Number" data-card-parts="shots/dialer-part-steps.jpg 4 0 92; shots/dialer-part-area.jpg 4 9.2 37.4; shots/dialer-part-calls.jpg 43.9 9.2 52.1">
           <video src="shots/dialer-setup.mp4" poster="shots/dialer-setup-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Setting up the Buildout Dialer: the Get started button on the Buildout Dialer row in Profile Settings, the What to expect screen, choosing area code 854, allowing the microphone and verifying a cell number, the review screen with the 911 notice and Activate dialer, the Confirm your number screen, and the finished row showing the number as Active."></video>
           <ol class="cues">
             <li data-at="0">In <strong>Profile Settings</strong>, select <strong>Integrations</strong>. On the Buildout Dialer row, click <strong>Get started</strong>.</li>
@@ -497,7 +499,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#calendar-sync">Calendar Sync: Critical Dates on Google or Outlook</a></h2>
       <p class="intro">The critical dates on your deals now show up on the calendar you already use. Change a date in Buildout and your calendar follows, so you never enter it twice.</p>
-      <figure class="shot" data-area="Calendar" data-card="Critical Dates on Google or Outlook" data-card-img="shots/calendar-sync-card.jpg" data-card-detail="shots/calendar-sync-detail.jpg" data-card-detail-w="34">
+      <figure class="shot" data-area="Calendar" data-card="Critical Dates on Google or Outlook" data-card-parts="shots/calendar-part-form.jpg 4 0 49; shots/calendar-part-notes.jpg 60 4.6 30; shots/calendar-part-google.jpg 4 22.3 92; shots/calendar-part-outlook.jpg 4 29.7 92">
         <video src="shots/calendar-sync.mp4" poster="shots/calendar-sync-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Setting up calendar sync: Profile Settings, Integrations, the Calendar Integration section with Continue with Google and Sign In with Microsoft, then a deal's Planner and the Add Critical Date form."></video>
         <ol class="cues">
           <li data-at="0">Open <strong>Profile Settings</strong>, then <strong>Integrations</strong>.</li>
@@ -534,7 +536,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#pipeline-forecast">Pipeline and Commission Forecasts on Your Deals</a></h2>
       <p class="intro">The top of your Deals list now answers the question every broker asks: what is my pipeline worth? Two forecasts update as you filter and search.</p>
-      <figure class="shot" data-area="Deals" data-card="Your Pipeline and Commission Forecasts" data-card-detail="shots/deals-forecast-detail.jpg" data-card-detail-w="46">
+      <figure class="shot" data-area="Deals" data-card="Your Pipeline and Commission Forecasts" data-card-parts="shots/deals-part-strip.jpg 4 2 92; shots/deals-part-pitching.jpg 4 10.4 29.6; shots/deals-part-contract.jpg 35.2 10.4 29.6; shots/deals-part-closed.jpg 66.4 10.4 29.6">
         <video src="shots/deals-forecast.mp4" poster="shots/deals-forecast-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="The Deals list: Pipeline Forecast and Commission Forecast in the header for you and the brokerage, totals on each stage, and the totals changing as the list is searched."></video>
         <ol class="cues">
           <li data-at="0">Deals opens with your Pipeline Forecast and Commission Forecast, for you and the brokerage.</li>
@@ -691,18 +693,9 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       var name = document.createElement('span');
       name.className = 'tc-title';
       name.textContent = title;
-      /* A real screen from this video, framed as a browser window. data-card-img names the screen; without it the
-         video's own cover picture is used. */
-      var win = document.createElement('span');
-      win.className = 'tc-win';
-      win.innerHTML = '<span class="tc-bar"><i></i><i></i><i></i><span class="tc-url">buildout.com</span></span>';
-      var im = document.createElement('img');
-      im.alt = '';
-      im.src = fig.getAttribute('data-card-img') || video.poster;
-      win.appendChild(im);
       card.appendChild(pill);
       card.appendChild(name);
-      /* data-card-parts: a scene of real pieces in place of the window and its close-up. */
+      /* data-card-parts: a scene of real pieces cut from the product. */
       var partList = fig.getAttribute('data-card-parts');
       if (partList) {
         var scene = document.createElement('span');
@@ -724,7 +717,18 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
           scene.appendChild(part);
         });
         card.appendChild(scene);
-      } else card.appendChild(win);
+      } else {
+        /* No scene: a real screen from this video, framed as a browser window. data-card-img names the screen;
+           without it the video's own cover picture is used. */
+        var win = document.createElement('span');
+        win.className = 'tc-win';
+        win.innerHTML = '<span class="tc-bar"><i></i><i></i><i></i><span class="tc-url">buildout.com</span></span>';
+        var im = document.createElement('img');
+        im.alt = '';
+        im.src = fig.getAttribute('data-card-img') || video.poster;
+        win.appendChild(im);
+        card.appendChild(win);
+      }
       var det = !partList && fig.getAttribute('data-card-detail');
       if (det) {
         var lens = document.createElement('span');
