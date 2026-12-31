@@ -179,7 +179,8 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 /* Hero: the browser window shows the whole screen, and a few real pieces of that screen are lifted off it, larger,
    around its edges. data-card-pops lists them as "file left top width" in hundredths of the window's width, measured
    from the window's top-left corner; a piece may hang past an edge. Everything inside follows the window's width,
-   so the group scales as one. data-card-hero-w sets that width in hundredths of the card (86 if absent).
+   so the group scales as one. data-card-hero-w sets that width in hundredths of the card (86 if absent); a second
+   number sets it for a phone (80 if absent). A fifth value on a piece sets its corner.
    The card behind it carries a soft light. */
 .titlecard.tc-lit { background: radial-gradient(72cqw 36cqw at 50% 64%, oklch(66% 0.18 262 / 0.7) 0%, oklch(56% 0.2 292 / 0.26) 52%, transparent 80%), radial-gradient(95cqw 62cqw at 50% 108%, var(--hero-glow) 0%, var(--hero) 72%); }
 .titlecard.tc-lit::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(oklch(100% 0 0 / 0.075) 1px, transparent 1px), linear-gradient(90deg, oklch(100% 0 0 / 0.075) 1px, transparent 1px); background-size: 5cqw 5cqw; background-position: 50% 0; -webkit-mask-image: radial-gradient(78cqw 50cqw at 50% 62%, #000 0%, transparent 88%); mask-image: radial-gradient(78cqw 50cqw at 50% 62%, #000 0%, transparent 88%); }
@@ -204,7 +205,7 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 @media (prefers-reduced-motion: reduce) { .titlecard, .tc-win, .tc-detail, .tc-part, .tc-pop { transition: none; } .tc-pop { animation: none; } }
 @container (max-width: 460px) { .tc-url { color: transparent; } .tc-scene { margin-top: 2.4cqw; } }
 /* On a phone a long title takes two lines, so the scene is drawn a little smaller to stay inside the card. */
-@container (max-width: 380px) { .tc-scene { transform: scale(0.9); transform-origin: 50% 0; } .tc-hero { width: 80cqw; margin-top: 3.4cqw; } }
+@container (max-width: 380px) { .tc-scene { transform: scale(0.9); transform-origin: 50% 0; } .tc-hero { width: calc(var(--hero-w-s, 80) * 1cqw); margin-top: 3.4cqw; } }
 
 /* Step captions under a video: numbered steps you can click to jump, and the current step in words */
 .cues { margin: 12px 0 0; padding-left: 24px; display: flex; flex-direction: column; gap: 6px; }
@@ -387,7 +388,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#calling">Call Your Contacts From Buildout</a></h2>
       <p class="intro">Click a phone number and the call goes out through your browser. There is nothing to install, and every call you log lands on the contact's timeline.</p>
-      <figure class="shot" data-area="Calling" data-card="Call Your Contacts From Buildout" data-card-parts="shots/calling-part-contact.jpg 4 1.8 34; shots/calling-part-log.jpg 41 0 55; shots/calling-part-bar.jpg 6 29.8 88 1.8">
+      <figure class="shot" data-area="Calling" data-card="Call Your Contacts From Buildout" data-card-img="shots/calling-card-screen.jpg" data-card-hero-w="82 64" data-card-pops="shots/calling-part-contact.jpg -6.5 5 31; shots/calling-part-log.jpg 59 11.5 47.5; shots/calling-part-bar.jpg 4 43 78 1.9">
         <video src="shots/calling-2.mp4" poster="shots/calling-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Calling from a contact: the phone number with a Dial tooltip, the Call button on the Call tab, the call bar counting down from 5 with Dial Now and Cancel, the Otto panel opening beside the call, the call bar showing Connecting with a timer, a microphone button and Hang Up, then a note and the No Answer outcome with the Log Call button, and a logged call on the contact's timeline."></video>
         <ol class="cues">
           <li data-at="0">Open a contact.</li>
@@ -752,8 +753,9 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
         if (popList) {
           var hero = document.createElement('span');
           hero.className = 'tc-hero';
-          var heroW = parseFloat(fig.getAttribute('data-card-hero-w'));
-          if (heroW) hero.style.setProperty('--hero-w', heroW);
+          var heroW = (fig.getAttribute('data-card-hero-w') || '').split(/\s+/);
+          if (parseFloat(heroW[0])) hero.style.setProperty('--hero-w', parseFloat(heroW[0]));
+          if (parseFloat(heroW[1])) hero.style.setProperty('--hero-w-s', parseFloat(heroW[1]));
           hero.appendChild(win);
           popList.split(';').forEach(function (item, i) {
             var f = item.replace(/^\s+|\s+$/g, '').split(/\s+/);
@@ -763,6 +765,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
             pop.style.left = f[1] + 'cqw';
             pop.style.top = f[2] + 'cqw';
             pop.style.width = f[3] + 'cqw';
+            if (f[4]) pop.style.borderRadius = f[4] + 'cqw';
             pop.style.transitionDelay = (0.45 + i * 0.13) + 's';
             pop.style.animationDelay = (-i * 1.1) + 's';
             var qim = document.createElement('img');
