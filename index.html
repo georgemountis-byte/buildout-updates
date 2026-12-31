@@ -186,10 +186,22 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .titlecard.tc-lit::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(oklch(100% 0 0 / 0.075) 1px, transparent 1px), linear-gradient(90deg, oklch(100% 0 0 / 0.075) 1px, transparent 1px); background-size: 5cqw 5cqw; background-position: 50% 0; -webkit-mask-image: radial-gradient(78cqw 50cqw at 50% 62%, #000 0%, transparent 88%); mask-image: radial-gradient(78cqw 50cqw at 50% 62%, #000 0%, transparent 88%); }
 .tc-hero { position: relative; display: block; flex: none; width: calc(var(--hero-w, 86) * 1cqw); margin-top: 4.6cqw; container-type: inline-size; }
 .tc-hero .tc-win { display: block; width: 100%; margin-top: 0; border-radius: 1.7cqw; box-shadow: 0 0 0 0.16cqw oklch(100% 0 0 / 0.28), 0 0 7cqw 0.6cqw oklch(66% 0.19 264 / 0.6), 0 2.6cqw 8cqw oklch(0% 0 0 / 0.5); }
-.tc-pop { position: absolute; display: block; border-radius: 1.3cqw; background: #fff; overflow: hidden; box-shadow: 0 1.5cqw 3.8cqw oklch(0% 0 0 / 0.5), 0 0.3cqw 0.9cqw oklch(0% 0 0 / 0.3); transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease; animation: tc-float 4.4s ease-in-out infinite; }
+.tc-pop { position: absolute; display: block; border-radius: var(--pop-r, 1.3cqw); background: #fff; overflow: hidden; box-shadow: 0 1.5cqw 3.8cqw oklch(0% 0 0 / 0.5), 0 0.3cqw 0.9cqw oklch(0% 0 0 / 0.3); transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease; animation: tc-float 4.4s ease-in-out infinite; }
 .tc-pop img { display: block; width: 100%; height: auto; }
 .titlecard.wait .tc-pop { opacity: 0; transform: translateY(2.2cqw) scale(0.6); }
 @keyframes tc-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -0.8cqw; } }
+/* A piece that is live (the call bar while it rings): data-card-ring names it by its place in the list. A light runs
+   round its edge, its glow breathes, rings spread from it, and data-card-dot ("x y" in hundredths of the piece) pulses
+   over one real dot on it. Only light and motion are drawn; the piece itself is the real bar. */
+.tc-pop.tc-ring { overflow: visible; z-index: 2; padding: 0.5cqw; background: linear-gradient(100deg, oklch(58% 0.24 292) 0%, oklch(62% 0.2 268) 22%, oklch(97% 0.03 290) 38%, oklch(62% 0.2 268) 54%, oklch(58% 0.24 292) 76%, oklch(62% 0.2 268) 100%) 0 0 / 220% 100%; animation: tc-float 3.6s ease-in-out infinite, tc-glow 1.5s ease-in-out infinite, tc-run 1.9s linear infinite; }
+.tc-pop.tc-ring img { position: relative; border-radius: calc(var(--pop-r, 1.3cqw) - 0.5cqw); }
+.tc-pop.tc-ring::before, .tc-pop.tc-ring::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: tc-ripple 1.9s ease-out infinite; }
+.tc-pop.tc-ring::after { animation-delay: 0.95s; }
+@keyframes tc-run { from { background-position: 183% 0; } to { background-position: 0% 0; } }
+@keyframes tc-glow { 0%, 100% { box-shadow: 0 0 4.5cqw 0.3cqw oklch(66% 0.21 292 / 0.5), 0 2cqw 4.6cqw oklch(0% 0 0 / 0.55); } 50% { box-shadow: 0 0 8cqw 1.5cqw oklch(70% 0.21 292 / 0.9), 0 2cqw 4.6cqw oklch(0% 0 0 / 0.55); } }
+@keyframes tc-ripple { 0% { box-shadow: 0 0 0 0 oklch(90% 0.08 290 / 0.75); } 100% { box-shadow: 0 0 0 4.4cqw oklch(90% 0.08 290 / 0); } }
+.tc-pulse { position: absolute; width: 1.4cqw; height: 1.4cqw; margin: -0.7cqw 0 0 -0.7cqw; border-radius: 50%; pointer-events: none; animation: tc-pulse 1s ease-out infinite; }
+@keyframes tc-pulse { 0% { box-shadow: 0 0 0 0 oklch(78% 0.17 62 / 0.9); } 100% { box-shadow: 0 0 0 1.9cqw oklch(78% 0.17 62 / 0); } }
 /* Scene: in place of one whole screen, a few real pieces cut from the product, set large enough to read.
    data-card-parts lists them as "file left top width [corner]" in hundredths of the card's width, one per semicolon;
    top is measured from just under the title, so a title that takes more room on a phone never touches them. */
@@ -202,7 +214,7 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .tc-detail { transition-delay: 0.18s; }
 .titlecard.wait .tc-win { transform: translateY(2.4cqw); }
 .titlecard.wait .tc-detail { transform: translateY(3cqw) scale(0.93); }
-@media (prefers-reduced-motion: reduce) { .titlecard, .tc-win, .tc-detail, .tc-part, .tc-pop { transition: none; } .tc-pop { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .titlecard, .tc-win, .tc-detail, .tc-part, .tc-pop { transition: none; } .tc-pop, .tc-pop.tc-ring, .tc-pop.tc-ring::before, .tc-pop.tc-ring::after, .tc-pulse { animation: none; } }
 @container (max-width: 460px) { .tc-url { color: transparent; } .tc-scene { margin-top: 2.4cqw; } }
 /* On a phone a long title takes two lines, so the scene is drawn a little smaller to stay inside the card. */
 @container (max-width: 380px) { .tc-scene { transform: scale(0.9); transform-origin: 50% 0; } .tc-hero { width: calc(var(--hero-w-s, 80) * 1cqw); margin-top: 3.4cqw; } }
@@ -388,7 +400,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#calling">Call Your Contacts From Buildout</a></h2>
       <p class="intro">Click a phone number and the call goes out through your browser. There is nothing to install, and every call you log lands on the contact's timeline.</p>
-      <figure class="shot" data-area="Calling" data-card="Call Your Contacts From Buildout" data-card-img="shots/calling-card-screen.jpg" data-card-hero-w="82 64" data-card-pops="shots/calling-part-contact.jpg -6.5 5 31; shots/calling-part-log.jpg 59 11.5 47.5; shots/calling-part-bar.jpg 4 43 78 1.9">
+      <figure class="shot" data-area="Calling" data-card="Call Your Contacts From Buildout" data-card-img="shots/calling-card-screen-2.jpg" data-card-hero-w="80 74" data-card-ring="2" data-card-dot="51.76 49.6" data-card-pops="shots/calling-part-contact.jpg -10 4 34; shots/calling-part-log.jpg 56 11 52; shots/calling-part-bar.jpg -3 40.4 106 2.5">
         <video src="shots/calling-2.mp4" poster="shots/calling-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Calling from a contact: the phone number with a Dial tooltip, the Call button on the Call tab, the call bar counting down from 5 with Dial Now and Cancel, the Otto panel opening beside the call, the call bar showing Connecting with a timer, a microphone button and Hang Up, then a note and the No Answer outcome with the Log Call button, and a logged call on the contact's timeline."></video>
         <ol class="cues">
           <li data-at="0">Open a contact.</li>
@@ -765,13 +777,24 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
             pop.style.left = f[1] + 'cqw';
             pop.style.top = f[2] + 'cqw';
             pop.style.width = f[3] + 'cqw';
-            if (f[4]) pop.style.borderRadius = f[4] + 'cqw';
+            if (f[4]) pop.style.setProperty('--pop-r', f[4] + 'cqw');
             pop.style.transitionDelay = (0.45 + i * 0.13) + 's';
             pop.style.animationDelay = (-i * 1.1) + 's';
             var qim = document.createElement('img');
             qim.alt = '';
             qim.src = f[0];
             pop.appendChild(qim);
+            if (String(i) === fig.getAttribute('data-card-ring')) {
+              pop.className += ' tc-ring';
+              var dotAt = (fig.getAttribute('data-card-dot') || '').split(/\s+/);
+              if (dotAt.length === 2) {
+                var dot = document.createElement('span');
+                dot.className = 'tc-pulse';
+                dot.style.left = dotAt[0] + '%';
+                dot.style.top = dotAt[1] + '%';
+                pop.appendChild(dot);
+              }
+            }
             hero.appendChild(pop);
           });
           card.classList.add('tc-lit');
