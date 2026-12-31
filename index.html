@@ -176,6 +176,18 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .tc-detail { position: absolute; right: 4.5cqw; bottom: 5cqw; width: 40cqw; border-radius: 1.4cqw; background: #fff; box-shadow: 0 1.6cqw 5cqw oklch(0% 0 0 / 0.5), 0 0 0 0.3cqw oklch(100% 0 0 / 0.9); overflow: hidden; }
 .tc-detail img { display: block; width: 100%; height: auto; }
 .tc-detail.tc-center { left: 0; right: 0; bottom: 6cqw; margin-inline: auto; }
+/* Hero: the browser window shows the whole screen, and a few real pieces of that screen are lifted off it, larger,
+   around its edges. data-card-pops lists them as "file left top width" in hundredths of the window's width, measured
+   from the window's top-left corner; a piece may hang past an edge. Everything inside follows the window's width,
+   so the group scales as one. The card behind it carries a soft light. */
+.titlecard.tc-lit { background: radial-gradient(72cqw 36cqw at 50% 64%, oklch(66% 0.18 262 / 0.7) 0%, oklch(56% 0.2 292 / 0.26) 52%, transparent 80%), radial-gradient(95cqw 62cqw at 50% 108%, var(--hero-glow) 0%, var(--hero) 72%); }
+.titlecard.tc-lit::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: linear-gradient(oklch(100% 0 0 / 0.075) 1px, transparent 1px), linear-gradient(90deg, oklch(100% 0 0 / 0.075) 1px, transparent 1px); background-size: 5cqw 5cqw; background-position: 50% 0; -webkit-mask-image: radial-gradient(78cqw 50cqw at 50% 62%, #000 0%, transparent 88%); mask-image: radial-gradient(78cqw 50cqw at 50% 62%, #000 0%, transparent 88%); }
+.tc-hero { position: relative; display: block; flex: none; width: 86cqw; margin-top: 4.6cqw; container-type: inline-size; }
+.tc-hero .tc-win { display: block; width: 100%; margin-top: 0; border-radius: 1.7cqw; box-shadow: 0 0 0 0.16cqw oklch(100% 0 0 / 0.28), 0 0 7cqw 0.6cqw oklch(66% 0.19 264 / 0.6), 0 2.6cqw 8cqw oklch(0% 0 0 / 0.5); }
+.tc-pop { position: absolute; display: block; border-radius: 1.3cqw; background: #fff; overflow: hidden; box-shadow: 0 1.5cqw 3.8cqw oklch(0% 0 0 / 0.5), 0 0.3cqw 0.9cqw oklch(0% 0 0 / 0.3); transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease; animation: tc-float 4.4s ease-in-out infinite; }
+.tc-pop img { display: block; width: 100%; height: auto; }
+.titlecard.wait .tc-pop { opacity: 0; transform: translateY(2.2cqw) scale(0.6); }
+@keyframes tc-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -0.8cqw; } }
 /* Scene: in place of one whole screen, a few real pieces cut from the product, set large enough to read.
    data-card-parts lists them as "file left top width [corner]" in hundredths of the card's width, one per semicolon;
    top is measured from just under the title, so a title that takes more room on a phone never touches them. */
@@ -188,10 +200,10 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .tc-detail { transition-delay: 0.18s; }
 .titlecard.wait .tc-win { transform: translateY(2.4cqw); }
 .titlecard.wait .tc-detail { transform: translateY(3cqw) scale(0.93); }
-@media (prefers-reduced-motion: reduce) { .titlecard, .tc-win, .tc-detail, .tc-part { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .titlecard, .tc-win, .tc-detail, .tc-part, .tc-pop { transition: none; } .tc-pop { animation: none; } }
 @container (max-width: 460px) { .tc-url { color: transparent; } .tc-scene { margin-top: 2.4cqw; } }
 /* On a phone a long title takes two lines, so the scene is drawn a little smaller to stay inside the card. */
-@container (max-width: 380px) { .tc-scene { transform: scale(0.9); transform-origin: 50% 0; } }
+@container (max-width: 380px) { .tc-scene { transform: scale(0.9); transform-origin: 50% 0; } .tc-hero { width: 80cqw; margin-top: 3.4cqw; } }
 
 /* Step captions under a video: numbered steps you can click to jump, and the current step in words */
 .cues { margin: 12px 0 0; padding-left: 24px; display: flex; flex-direction: column; gap: 6px; }
@@ -449,7 +461,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#ai-retail-maps">AI Retail Maps: Build a Map Once, Use It Everywhere</a></h2>
       <p class="intro">Retail maps now live on the listing, not inside a single document. Build one on the Maps tab, ask Otto to add what is nearby, put real retailer logos on the bubbles, add distance rings, drive times and a 3D aerial view, then drop it into any document or export it as an image.</p>
-      <figure class="shot" data-area="Marketing" data-card="Build a Retail Map Once, Use It Everywhere" data-card-parts="shots/map-part-aerial.jpg 4 0 60; shots/map-part-blocks.jpg 68 0 28; shots/map-part-rings.jpg 68 23.1 28">
+      <figure class="shot" data-area="Marketing" data-card="Build a Retail Map Once, Use It Everywhere" data-card-img="shots/map-card-3d.jpg" data-card-pops="shots/map-pop-publix.jpg -5 7.5 13; shots/map-pop-chickfila.jpg 90 12.5 15; shots/map-pop-starbucks.jpg -4.5 27 12.5; shots/map-pop-aldi.jpg 92 30 12.5">
         <video src="shots/retail-map-2.mp4" poster="shots/retail-map-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Building a retail map: clicking New Map on a deal, asking Otto to add the nearest grocery stores, adding a store by name with Search, using Find Logo to put its logo on the bubble, turning on a colored header, setting a blue border on every bubble in Bubble Styles, then, on a second demo map, adding distance rings and drive-time areas and switching to the 3D aerial view."></video>
         <ol class="cues">
           <li data-at="0">On a deal, open <strong>Maps</strong> and click <strong>New Map</strong>.</li>
@@ -734,7 +746,31 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
         im.alt = '';
         im.src = fig.getAttribute('data-card-img') || video.poster;
         win.appendChild(im);
-        card.appendChild(win);
+        /* data-card-pops: real pieces of that screen, lifted off it around the window. */
+        var popList = fig.getAttribute('data-card-pops');
+        if (popList) {
+          var hero = document.createElement('span');
+          hero.className = 'tc-hero';
+          hero.appendChild(win);
+          popList.split(';').forEach(function (item, i) {
+            var f = item.replace(/^\s+|\s+$/g, '').split(/\s+/);
+            if (f.length < 4) return;
+            var pop = document.createElement('span');
+            pop.className = 'tc-pop';
+            pop.style.left = f[1] + 'cqw';
+            pop.style.top = f[2] + 'cqw';
+            pop.style.width = f[3] + 'cqw';
+            pop.style.transitionDelay = (0.45 + i * 0.13) + 's';
+            pop.style.animationDelay = (-i * 1.1) + 's';
+            var qim = document.createElement('img');
+            qim.alt = '';
+            qim.src = f[0];
+            pop.appendChild(qim);
+            hero.appendChild(pop);
+          });
+          card.classList.add('tc-lit');
+          card.appendChild(hero);
+        } else card.appendChild(win);
       }
       var det = !partList && fig.getAttribute('data-card-detail');
       if (det) {
