@@ -207,6 +207,10 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .tc-hero .tc-win { display: block; width: 100%; margin-top: 0; border-radius: 1.7cqw; box-shadow: 0 0 0 0.16cqw oklch(100% 0 0 / 0.28), 0 0 7cqw 0.6cqw oklch(66% 0.19 264 / 0.6), 0 2.6cqw 8cqw oklch(0% 0 0 / 0.5); }
 .tc-pop { position: absolute; display: block; border-radius: var(--pop-r, 1.3cqw); background: #fff; overflow: hidden; box-shadow: 0 1.5cqw 3.8cqw oklch(0% 0 0 / 0.5), 0 0.3cqw 0.9cqw oklch(0% 0 0 / 0.3); transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease; animation: tc-float 4.4s ease-in-out infinite; }
 .tc-pop img { display: block; width: 100%; height: auto; }
+/* data-card-clip: a short clip plays once in the window ("clip first-frame"); data-card-img is its last frame, shown
+   alone when motion is off. data-card-pops-at gives the clip time each lifted piece comes out at. */
+.tc-win video.tc-clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; background: none; pointer-events: none; }
+.titlecard .tc-pop.tc-late { opacity: 0; transform: translateY(2.2cqw) scale(0.6); }
 .titlecard.wait .tc-pop { opacity: 0; transform: translateY(2.2cqw) scale(0.6); }
 @keyframes tc-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -0.8cqw; } }
 /* A piece that is live (the call bar while it rings): data-card-ring names it by its place in the list. A light runs
@@ -499,7 +503,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#ai-retail-maps">AI Retail Maps: Build a Map Once, Use It Everywhere</a></h2>
       <p class="intro">Retail maps now live on the listing, not inside a single document. Build one on the Maps tab, ask Otto to add what is nearby, put real retailer logos on the bubbles, add distance rings, drive times and a 3D aerial view, then drop it into any document or export it as an image.</p>
-      <figure class="shot" data-area="Marketing" data-card="Build a Retail Map Once, Use It Everywhere" data-card-img="shots/map-step-blocks.jpg" data-card-build="shots/map-step-rings.jpg sweep 61.6% 45.1% 23.8%; shots/map-step-drive.jpg grow 61.6% 45.1% 23.8%; shots/map-card-3d.jpg fade" data-card-pops="shots/map-pop-publix.jpg -5 7.5 13; shots/map-pop-chickfila.jpg 90 12.5 15; shots/map-pop-starbucks.jpg -4.5 27 12.5; shots/map-pop-aldi.jpg 92 30 12.5">
+      <figure class="shot" data-area="Marketing" data-card="Build a Retail Map Once, Use It Everywhere" data-card-img="shots/map-clip-last.jpg" data-card-clip="shots/map-clip.mp4 shots/map-clip-first.jpg" data-card-hero-w="52 52" data-card-pops="shots/map-clip-blurb.jpg -36 10 46 1.6; shots/map-clip-legend.jpg 88 27 50 1.6" data-card-pops-at="7.7 8.9">
         <video src="shots/retail-map-2.mp4" poster="shots/retail-map-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Building a retail map: clicking New Map on a deal, asking Otto to add the nearest grocery stores, adding a store by name with Search, using Find Logo to put its logo on the bubble, turning on a colored header, setting a blue border on every bubble in Bubble Styles, then, on a second demo map, adding distance rings and drive-time areas and switching to the 3D aerial view."></video>
         <ol class="cues">
           <li data-at="0">On a deal, open <strong>Maps</strong> and click <strong>New Map</strong>.</li>
@@ -520,7 +524,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
           <li data-at="72.15">Open <strong>Settings</strong> and choose <strong>3D</strong> under Map Type.</li>
           <li data-at="75.45">The same map as a 3D aerial view, with its rings, drive times and logos.</li>
         </ol>
-        <figcaption>Real screens from a demo account. Steps 13 to 17 are a second demo map. Private details are blurred, and the pointer is drawn in to show where to click.</figcaption>
+        <figcaption>The opening animation is an illustration. The steps are real screens from a demo account; steps 13 to 17 are a second demo map. Private details are blurred, and the pointer is drawn in to show where to click.</figcaption>
       </figure>
       <div class="rest">
         <h3>What's New</h3>
@@ -719,9 +723,14 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       var v = e.target, st = v._card;
       if (e.isIntersecting) {
         if (!st || st.started) play(v);
-        else if (!st.timer) { st.card.classList.remove('wait'); st.timer = setTimeout(st.begin, st.hold || HOLD); }
+        else if (!st.timer) {
+          st.card.classList.remove('wait');
+          if (st.clip) { try { st.clip.currentTime = 0; } catch (err) {} play(st.clip); }
+          st.timer = setTimeout(st.begin, st.clip ? 16000 : (st.hold || HOLD));
+        }
       } else {
         if (st && st.timer) { clearTimeout(st.timer); st.timer = null; }
+        if (st && st.clip) st.clip.pause();
         v.pause();
       }
     });
@@ -787,6 +796,22 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
         shotBox.className = 'tc-shot';
         shotBox.appendChild(im);
         win.appendChild(shotBox);
+        /* data-card-clip: "clip first-frame". The clip plays once when the card comes on screen and the video starts
+           when it ends. Without autoplay (reduced motion) there is no clip, only the still in data-card-img. */
+        var clip = null;
+        var clipSpec = io ? (fig.getAttribute('data-card-clip') || '').split(/\s+/).filter(Boolean) : [];
+        if (clipSpec[0]) {
+          if (clipSpec[1]) im.src = clipSpec[1];
+          clip = document.createElement('video');
+          clip.className = 'tc-clip';
+          clip.muted = true;
+          clip.setAttribute('muted', '');
+          clip.setAttribute('playsinline', '');
+          clip.preload = 'metadata';
+          clip.src = clipSpec[0];
+          shotBox.appendChild(clip);
+        }
+        var lateAt = clip ? (fig.getAttribute('data-card-pops-at') || '').split(/\s+/).filter(Boolean) : [];
         /* data-card-build: later moments of the same screen, revealed one after another. */
         var popsAt = 0.45, hold = HOLD;
         var buildList = fig.getAttribute('data-card-build');
@@ -833,6 +858,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
             if (f[4]) pop.style.setProperty('--pop-r', f[4] + 'cqw');
             pop.style.transitionDelay = (popsAt + i * 0.13) + 's';
             pop.style.animationDelay = (-i * 1.1) + 's';
+            if (lateAt[i]) { pop.className += ' tc-late'; pop.style.transitionDelay = '0s'; pop._at = parseFloat(lateAt[i]); }
             var qim = document.createElement('img');
             qim.alt = '';
             qim.src = f[0];
@@ -877,11 +903,24 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
         st.started = true;
         clearTimeout(st.timer);
         st.timer = null;
+        if (st.clip) st.clip.pause();
         card.classList.add('gone');
         setTimeout(function () { card.hidden = true; }, 450);
         play(video);
       };
       card.addEventListener('click', st.begin);
+      if (clip) {
+        st.clip = clip;
+        clip.addEventListener('timeupdate', function () {
+          each(card.querySelectorAll('.tc-late'), function (p) { if (clip.currentTime >= p._at) p.classList.remove('tc-late'); });
+        });
+        clip.addEventListener('ended', function () {
+          each(card.querySelectorAll('.tc-late'), function (p) { p.classList.remove('tc-late'); });
+          if (st.started) return;
+          clearTimeout(st.timer);
+          st.timer = setTimeout(st.begin, 1100);
+        });
+      }
       video._card = st;
     }
     if (io) io.observe(video);
