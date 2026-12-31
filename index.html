@@ -200,6 +200,9 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 @keyframes tc-run { from { background-position: 183% 0; } to { background-position: 0% 0; } }
 @keyframes tc-glow { 0%, 100% { box-shadow: 0 0 4.5cqw 0.3cqw oklch(66% 0.21 292 / 0.5), 0 2cqw 4.6cqw oklch(0% 0 0 / 0.55); } 50% { box-shadow: 0 0 8cqw 1.5cqw oklch(70% 0.21 292 / 0.9), 0 2cqw 4.6cqw oklch(0% 0 0 / 0.55); } }
 @keyframes tc-ripple { 0% { box-shadow: 0 0 0 0 oklch(90% 0.08 290 / 0.75); } 100% { box-shadow: 0 0 0 4.4cqw oklch(90% 0.08 290 / 0); } }
+/* A star piece that is not live: data-card-glow names it. The same running light and a steady glow, no rings. */
+.tc-pop.tc-glowing { overflow: visible; z-index: 2; padding: 0.42cqw; background: linear-gradient(100deg, oklch(58% 0.24 292) 0%, oklch(62% 0.2 268) 22%, oklch(97% 0.03 290) 38%, oklch(62% 0.2 268) 54%, oklch(58% 0.24 292) 76%, oklch(62% 0.2 268) 100%) 0 0 / 220% 100%; box-shadow: 0 0 5.5cqw 0.5cqw oklch(68% 0.21 292 / 0.6), 0 2cqw 4.6cqw oklch(0% 0 0 / 0.5); animation: tc-float 4.4s ease-in-out infinite, tc-run 2.8s linear infinite; }
+.tc-pop.tc-glowing img { position: relative; border-radius: calc(var(--pop-r, 1.3cqw) - 0.42cqw); }
 .tc-pulse { position: absolute; width: 1.4cqw; height: 1.4cqw; margin: -0.7cqw 0 0 -0.7cqw; border-radius: 50%; pointer-events: none; }
 .tc-pulse::before, .tc-pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--pulse, oklch(78% 0.17 62)); opacity: 0; animation: tc-pulse 1.3s ease-out infinite; }
 .tc-pulse::after { animation-delay: 0.65s; }
@@ -216,7 +219,7 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .tc-detail { transition-delay: 0.18s; }
 .titlecard.wait .tc-win { transform: translateY(2.4cqw); }
 .titlecard.wait .tc-detail { transform: translateY(3cqw) scale(0.93); }
-@media (prefers-reduced-motion: reduce) { .titlecard, .tc-win, .tc-detail, .tc-part, .tc-pop { transition: none; } .tc-pop, .tc-pop.tc-ring, .tc-pop.tc-ring::before, .tc-pop.tc-ring::after, .tc-pulse::before, .tc-pulse::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .titlecard, .tc-win, .tc-detail, .tc-part, .tc-pop { transition: none; } .tc-pop, .tc-pop.tc-ring, .tc-pop.tc-glowing, .tc-pop.tc-ring::before, .tc-pop.tc-ring::after, .tc-pulse::before, .tc-pulse::after { animation: none; } }
 @container (max-width: 460px) { .tc-url { color: transparent; } .tc-scene { margin-top: 2.4cqw; } }
 /* On a phone a long title takes two lines, so the scene is drawn a little smaller to stay inside the card. */
 @container (max-width: 380px) { .tc-scene { transform: scale(0.9); transform-origin: 50% 0; } .tc-hero { width: calc(var(--hero-w-s, 80) * 1cqw); margin-top: 3.4cqw; } }
@@ -534,7 +537,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#calendar-sync">Calendar Sync: Critical Dates on Google or Outlook</a></h2>
       <p class="intro">The critical dates on your deals now show up on the calendar you already use. Change a date in Buildout and your calendar follows, so you never enter it twice.</p>
-      <figure class="shot" data-area="Calendar" data-card="Critical Dates on Google or Outlook" data-card-parts="shots/calendar-part-form.jpg 4 0 49; shots/calendar-part-notes.jpg 60 4.6 30; shots/calendar-part-google.jpg 4 22.3 92; shots/calendar-part-outlook.jpg 4 29.7 92">
+      <figure class="shot" data-area="Calendar" data-card="Critical Dates on Google or Outlook" data-card-img="shots/calendar-card-screen.jpg" data-card-hero-w="78 71" data-card-glow="2" data-card-pops="shots/calendar-part-form.jpg -9 8 50; shots/calendar-part-notes.jpg 71 13 34; shots/calendar-part-rows.jpg -3 35.5 106 1.6">
         <video src="shots/calendar-sync.mp4" poster="shots/calendar-sync-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Setting up calendar sync: Profile Settings, Integrations, the Calendar Integration section with Continue with Google and Sign In with Microsoft, then a deal's Planner and the Add Critical Date form."></video>
         <ol class="cues">
           <li data-at="0">Open <strong>Profile Settings</strong>, then <strong>Integrations</strong>.</li>
@@ -571,7 +574,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#pipeline-forecast">Pipeline and Commission Forecasts on Your Deals</a></h2>
       <p class="intro">The top of your Deals list now answers the question every broker asks: what is my pipeline worth? Two forecasts update as you filter and search.</p>
-      <figure class="shot" data-area="Deals" data-card="Your Pipeline and Commission Forecasts" data-card-parts="shots/deals-part-strip.jpg 4 2 92; shots/deals-part-pitching.jpg 4 10.4 29.6; shots/deals-part-contract.jpg 35.2 10.4 29.6; shots/deals-part-closed.jpg 66.4 10.4 29.6">
+      <figure class="shot" data-area="Deals" data-card="Your Pipeline and Commission Forecasts" data-card-img="shots/deals-card-screen.jpg" data-card-hero-w="82 74" data-card-glow="0" data-card-pops="shots/deals-part-strip.jpg -3 3.9 106 1.3; shots/deals-part-pitching.jpg -7 14 36; shots/deals-part-closed.jpg 69.9 14 38">
         <video src="shots/deals-forecast.mp4" poster="shots/deals-forecast-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="The Deals list: Pipeline Forecast and Commission Forecast in the header for you and the brokerage, totals on each stage, and the totals changing as the list is searched."></video>
         <ol class="cues">
           <li data-at="0">Deals opens with your Pipeline Forecast and Commission Forecast, for you and the brokerage.</li>
@@ -787,6 +790,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
             qim.src = f[0];
             pop.appendChild(qim);
             if (String(i) === fig.getAttribute('data-card-ring')) pop.className += ' tc-ring';
+            if (String(i) === fig.getAttribute('data-card-glow')) pop.className += ' tc-glowing';
             var dotAt = (fig.getAttribute('data-card-dot') || '').split(/\s+/).filter(Boolean);
             if (dotAt.length === 2) dotAt.unshift(fig.getAttribute('data-card-ring'));
             if (dotAt.length >= 3 && String(i) === String(dotAt[0])) {
