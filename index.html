@@ -172,6 +172,25 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .tc-bar i { width: 1.25cqw; height: 1.25cqw; border-radius: 50%; background: #c3c8d1; }
 .tc-url { position: absolute; left: 50%; top: 50%; width: 34cqw; height: 2.2cqw; margin: -1.1cqw 0 0 -17cqw; border-radius: 0.8cqw; background: #fff; color: #5d6676; font-size: 1.35cqw; line-height: 2.2cqw; text-align: center; }
 .tc-win img { display: block; width: 100%; height: auto; }
+/* data-card-build: the same screen at later moments, stacked over the window picture and revealed in order, so the
+   screen builds up the way it does in the product. Each is "file kind [x y keep]": sweep draws the new parts in round
+   the point x y, grow spreads them out from it, fade swaps the whole screen. keep is the width of the side panel, which
+   just fades. Every frame is a real capture; only the reveal is drawn. */
+.tc-shot { position: relative; display: block; overflow: hidden; }
+.tc-win img.tc-step { position: absolute; inset: 0; width: 100%; height: 100%; }
+.titlecard.wait .tc-step { opacity: 0; }
+.titlecard:not(.wait) .tc-step { animation: tc-step-in var(--dur, 0.7s) ease var(--at, 0s) backwards; }
+.titlecard:not(.wait) .tc-step-side { animation-duration: 0.3s; }
+.tc-step-side { clip-path: inset(0 calc(100% - var(--keep, 0%)) 0 0); }
+.tc-step-sweep { -webkit-mask-image: conic-gradient(from 0deg at var(--ox, 50%) var(--oy, 50%), #000 var(--tc-sweep, 360deg), transparent calc(var(--tc-sweep, 360deg) + 1.5deg)); mask-image: conic-gradient(from 0deg at var(--ox, 50%) var(--oy, 50%), #000 var(--tc-sweep, 360deg), transparent calc(var(--tc-sweep, 360deg) + 1.5deg)); }
+.titlecard:not(.wait) .tc-step-sweep { animation: tc-step-in 0.15s linear var(--at, 0s) backwards, tc-sweep var(--dur, 1.1s) cubic-bezier(0.45, 0, 0.3, 1) var(--at, 0s) backwards; }
+.titlecard:not(.wait) .tc-step-grow { animation: tc-step-in 0.15s linear var(--at, 0s) backwards, tc-grow var(--dur, 0.9s) ease-in-out var(--at, 0s) backwards; }
+@property --tc-sweep { syntax: "<angle>"; inherits: false; initial-value: 360deg; }
+.titlecard:not(.wait) .tc-step-fade { animation-name: tc-step-zoom; }
+@keyframes tc-step-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tc-step-zoom { from { opacity: 0; transform: scale(1.07); } to { opacity: 1; transform: scale(1); } }
+@keyframes tc-sweep { from { --tc-sweep: 0deg; } to { --tc-sweep: 360deg; } }
+@keyframes tc-grow { 0% { clip-path: circle(0% at var(--ox, 50%) var(--oy, 50%)); } 78% { clip-path: circle(17% at var(--ox, 50%) var(--oy, 50%)); } 100% { clip-path: circle(150% at var(--ox, 50%) var(--oy, 50%)); } }
 /* The close-up: one detail cut from a real frame of the same video, shown larger in front of the window. */
 .tc-detail { position: absolute; right: 4.5cqw; bottom: 5cqw; width: 40cqw; border-radius: 1.4cqw; background: #fff; box-shadow: 0 1.6cqw 5cqw oklch(0% 0 0 / 0.5), 0 0 0 0.3cqw oklch(100% 0 0 / 0.9); overflow: hidden; }
 .tc-detail img { display: block; width: 100%; height: auto; }
@@ -219,7 +238,7 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .tc-detail { transition-delay: 0.18s; }
 .titlecard.wait .tc-win { transform: translateY(2.4cqw); }
 .titlecard.wait .tc-detail { transform: translateY(3cqw) scale(0.93); }
-@media (prefers-reduced-motion: reduce) { .titlecard, .tc-win, .tc-detail, .tc-part, .tc-pop { transition: none; } .tc-pop, .tc-pop.tc-ring, .tc-pop.tc-glowing, .tc-pop.tc-ring::before, .tc-pop.tc-ring::after, .tc-pulse::before, .tc-pulse::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .titlecard, .tc-win, .tc-detail, .tc-part, .tc-pop { transition: none; } .titlecard .tc-step { animation: none; } .tc-pop, .tc-pop.tc-ring, .tc-pop.tc-glowing, .tc-pop.tc-ring::before, .tc-pop.tc-ring::after, .tc-pulse::before, .tc-pulse::after { animation: none; } }
 @container (max-width: 460px) { .tc-url { color: transparent; } .tc-scene { margin-top: 2.4cqw; } }
 /* On a phone a long title takes two lines, so the scene is drawn a little smaller to stay inside the card. */
 @container (max-width: 380px) { .tc-scene { transform: scale(0.9); transform-origin: 50% 0; } .tc-hero { width: calc(var(--hero-w-s, 80) * 1cqw); margin-top: 3.4cqw; } }
@@ -480,7 +499,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#ai-retail-maps">AI Retail Maps: Build a Map Once, Use It Everywhere</a></h2>
       <p class="intro">Retail maps now live on the listing, not inside a single document. Build one on the Maps tab, ask Otto to add what is nearby, put real retailer logos on the bubbles, add distance rings, drive times and a 3D aerial view, then drop it into any document or export it as an image.</p>
-      <figure class="shot" data-area="Marketing" data-card="Build a Retail Map Once, Use It Everywhere" data-card-img="shots/map-card-3d.jpg" data-card-pops="shots/map-pop-publix.jpg -5 7.5 13; shots/map-pop-chickfila.jpg 90 12.5 15; shots/map-pop-starbucks.jpg -4.5 27 12.5; shots/map-pop-aldi.jpg 92 30 12.5">
+      <figure class="shot" data-area="Marketing" data-card="Build a Retail Map Once, Use It Everywhere" data-card-img="shots/map-step-blocks.jpg" data-card-build="shots/map-step-rings.jpg sweep 61.6% 45.1% 23.8%; shots/map-step-drive.jpg grow 61.6% 45.1% 23.8%; shots/map-card-3d.jpg fade" data-card-pops="shots/map-pop-publix.jpg -5 7.5 13; shots/map-pop-chickfila.jpg 90 12.5 15; shots/map-pop-starbucks.jpg -4.5 27 12.5; shots/map-pop-aldi.jpg 92 30 12.5">
         <video src="shots/retail-map-2.mp4" poster="shots/retail-map-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Building a retail map: clicking New Map on a deal, asking Otto to add the nearest grocery stores, adding a store by name with Search, using Find Logo to put its logo on the bubble, turning on a colored header, setting a blue border on every bubble in Bubble Styles, then, on a second demo map, adding distance rings and drive-time areas and switching to the 3D aerial view."></video>
         <ol class="cues">
           <li data-at="0">On a deal, open <strong>Maps</strong> and click <strong>New Map</strong>.</li>
@@ -700,7 +719,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       var v = e.target, st = v._card;
       if (e.isIntersecting) {
         if (!st || st.started) play(v);
-        else if (!st.timer) { st.card.classList.remove('wait'); st.timer = setTimeout(st.begin, HOLD); }
+        else if (!st.timer) { st.card.classList.remove('wait'); st.timer = setTimeout(st.begin, st.hold || HOLD); }
       } else {
         if (st && st.timer) { clearTimeout(st.timer); st.timer = null; }
         v.pause();
@@ -764,7 +783,36 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
         var im = document.createElement('img');
         im.alt = '';
         im.src = fig.getAttribute('data-card-img') || video.poster;
-        win.appendChild(im);
+        var shotBox = document.createElement('span');
+        shotBox.className = 'tc-shot';
+        shotBox.appendChild(im);
+        win.appendChild(shotBox);
+        /* data-card-build: later moments of the same screen, revealed one after another. */
+        var popsAt = 0.45, hold = HOLD;
+        var buildList = fig.getAttribute('data-card-build');
+        if (buildList) {
+          var at = 0.7;
+          buildList.split(';').forEach(function (item) {
+            var b = item.replace(/^\s+|\s+$/g, '').split(/\s+/);
+            if (b.length < 2) return;
+            var dur = b[1] === 'sweep' ? 1.1 : b[1] === 'grow' ? 0.9 : 0.6;
+            (b[1] === 'fade' ? ['fade'] : ['side', b[1]]).forEach(function (kind) {
+              var layer = document.createElement('img');
+              layer.alt = '';
+              layer.src = b[0];
+              layer.className = 'tc-step tc-step-' + kind;
+              layer.style.setProperty('--at', at + 's');
+              layer.style.setProperty('--dur', dur + 's');
+              if (b[2]) layer.style.setProperty('--ox', b[2]);
+              if (b[3]) layer.style.setProperty('--oy', b[3]);
+              if (b[4]) layer.style.setProperty('--keep', b[4]);
+              shotBox.appendChild(layer);
+            });
+            at += dur + 0.2;
+          });
+          popsAt = at;
+          hold = Math.max(HOLD, Math.round((at + 2.4) * 1000));
+        }
         /* data-card-pops: real pieces of that screen, lifted off it around the window. */
         var popList = fig.getAttribute('data-card-pops');
         if (popList) {
@@ -783,7 +831,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
             pop.style.top = f[2] + 'cqw';
             pop.style.width = f[3] + 'cqw';
             if (f[4]) pop.style.setProperty('--pop-r', f[4] + 'cqw');
-            pop.style.transitionDelay = (0.45 + i * 0.13) + 's';
+            pop.style.transitionDelay = (popsAt + i * 0.13) + 's';
             pop.style.animationDelay = (-i * 1.1) + 's';
             var qim = document.createElement('img');
             qim.alt = '';
@@ -823,7 +871,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       var showLen = function () { if (isFinite(video.duration) && video.duration > 0) len.innerHTML = '<span class="tc-dot">\u00b7</span> ' + clock(video.duration); };
       showLen();
       video.addEventListener('loadedmetadata', showLen);
-      var st = { started: false, timer: null, card: card };
+      var st = { started: false, timer: null, card: card, hold: (typeof hold === 'number' && hold) || HOLD };
       st.begin = function () {
         if (st.started) return;
         st.started = true;
