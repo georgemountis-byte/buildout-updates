@@ -97,16 +97,17 @@ a:focus-visible, input:focus-visible, button:focus-visible, video:focus-visible 
   outline: 2px solid var(--select);
   outline-offset: 2px;
 }
-.wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+:root { --page: 1060px; --rail: 232px; --gap: 36px; --small: 14px; }
+.wrap { max-width: var(--page); margin: 0 auto; padding: 0 20px; }
 
 /* Top band */
 .top { background: var(--hero); color: var(--hero-ink); padding: 26px 0 96px; }
 /* The logo sits on the cards' left edge and the page name is right-aligned on the cards' right edge.
-   The row's right padding is the page's 20px plus the filter column and its gap (232px + 36px, the same numbers
-   as .layout below), which makes the row exactly as wide as the cards.
+   The row's right padding is the page's 20px plus the filter column and its gap (the same numbers .layout uses
+   below), which makes the row exactly as wide as the cards at every screen size.
    The logo's drawing starts 4px below the top of its box, so a 2px nudge puts its top level with the top of the
    capitals in the page name. */
-.brand { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-right: 288px; }
+.brand { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; padding-right: calc(20px + var(--rail) + var(--gap)); }
 .logo { display: block; flex: none; height: 30px; width: auto; margin-top: 2px; color: var(--hero-ink); }
 .brand-text { text-align: right; }
 h1 { margin: 0; font-size: 24px; line-height: 1.29; font-weight: 700; }
@@ -115,8 +116,8 @@ h1 { margin: 0; font-size: 24px; line-height: 1.29; font-weight: 700; }
 /* Page grid: the feed rides up over the band, the filters start below it */
 .layout {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 232px;
-  gap: 36px;
+  grid-template-columns: minmax(0, 1fr) var(--rail);
+  gap: var(--gap);
   align-items: start;
   margin-top: -64px;
   padding-bottom: 64px;
@@ -132,7 +133,7 @@ h1 { margin: 0; font-size: 24px; line-height: 1.29; font-weight: 700; }
   padding: 26px 32px 28px;
   scroll-margin-top: 16px;
 }
-.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 14px; color: var(--ink-soft); }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: var(--small); color: var(--ink-soft); }
 .pill { padding: 1px 9px; border-radius: 6px; font-size: 12px; font-weight: 700; border: 1px solid transparent; }
 .pill-new { background: var(--accent); color: var(--on-accent); }
 .pill-roll { background: var(--roll-bg); color: var(--roll-ink); border-color: var(--roll-line); }
@@ -142,18 +143,20 @@ h2 { margin: 8px 0 0; font-size: 26px; line-height: 1.25; font-weight: 700; text
 h2 a { color: var(--select); text-decoration: none; }
 h2 a:hover { text-decoration: underline; }
 .intro { margin: 12px 0 0; }
-h3 { margin: 24px 0 8px; font-size: 17px; font-weight: 700; }
+h3 { margin: 24px 0 8px; font-size: 1em; font-weight: 700; }
 .points { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
 .steps { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 8px; }
 .note { margin: 16px 0 0; }
 .sub { margin: 0 0 10px; }
 .more { margin: 18px 0 0; font-weight: 600; }
+/* A line of text stops at a comfortable length even where the card is wider than that; pictures and video still fill the card. */
+.post > p, .post > ul, .post > ol, .rest > p, .rest > ul, .rest > ol { max-width: 46em; }
 
 /* Pictures and video: real product screens, saved beside this page in shots/ */
 .shot { margin: 20px 0 0; }
 .zoom { display: block; width: 100%; padding: 0; border: 0; border-radius: 8px; background: none; cursor: zoom-in; }
 .zoom img, .shot video { display: block; width: 100%; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
-figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
+figcaption { margin-top: 8px; font-size: var(--small); color: var(--ink-soft); }
 
 /* Title card: each video starts behind a card that names what it shows, over a real screen from that video set in a
    plain browser window. It stays a few seconds once the video is on screen, then fades and the video plays.
@@ -162,11 +165,11 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .titlecard { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; width: 100%; padding: 4.4cqw 0 0; border: 0; background: radial-gradient(95cqw 62cqw at 50% 108%, var(--hero-glow) 0%, var(--hero) 72%); color: var(--hero-ink); font: inherit; text-align: center; cursor: pointer; overflow: hidden; transition: opacity 0.4s ease; }
 .titlecard[hidden] { display: none; }
 .titlecard.gone { opacity: 0; pointer-events: none; }
-.tc-pill { display: inline-flex; align-items: center; gap: 0.55em; padding: 0.32em 0.8em 0.32em 0.42em; border-radius: 6px; background: oklch(100% 0 0 / 0.14); font-size: clamp(10px, 1.9cqw, 13px); line-height: 1.3; font-weight: 600; }
+.tc-pill { display: inline-flex; align-items: center; gap: 0.55em; padding: 0.32em 0.8em 0.32em 0.42em; border-radius: 6px; background: oklch(100% 0 0 / 0.14); font-size: clamp(10px, 1.9cqw, 19px); line-height: 1.3; font-weight: 600; }
 .tc-pill svg { flex: none; width: 1.55em; height: 1.55em; }
 .tc-tri { fill: var(--hero); }
 .tc-dot { opacity: 0.55; }
-.tc-title { margin-top: 1.9cqw; padding: 0 5cqw; font-size: clamp(15px, 4cqw, 28px); line-height: 1.18; font-weight: 700; text-wrap: balance; }
+.tc-title { margin-top: 1.9cqw; padding: 0 5cqw; font-size: clamp(15px, 4cqw, 40px); line-height: 1.18; font-weight: 700; text-wrap: balance; }
 .tc-win { flex: none; width: 76cqw; margin-top: 3.6cqw; border-radius: 1.5cqw 1.5cqw 0 0; background: #fff; box-shadow: 0 2cqw 7cqw oklch(0% 0 0 / 0.5); overflow: hidden; }
 .tc-bar { position: relative; display: flex; align-items: center; gap: 0.85cqw; height: 3.7cqw; padding: 0 1.6cqw; background: #eceef2; border-bottom: 1px solid #dde1e7; }
 .tc-bar i { width: 1.25cqw; height: 1.25cqw; border-radius: 50%; background: #c3c8d1; }
@@ -253,9 +256,9 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .cue { display: none; }
 .js .cue { display: flex; align-items: flex-start; gap: 14px; margin: 10px 0 0; padding: 12px 14px; background: var(--ground); border: 1px solid var(--line); border-radius: 8px; }
 .cue-steps { display: flex; flex: none; gap: 6px; }
-.cue-steps button { width: 30px; height: 30px; padding: 0; font: inherit; font-size: 14px; font-weight: 700; color: var(--select); background: var(--surface); border: 1px solid var(--field-line); border-radius: 6px; cursor: pointer; }
+.cue-steps button { width: 30px; height: 30px; padding: 0; font: inherit; font-size: var(--small); font-weight: 700; color: var(--select); background: var(--surface); border: 1px solid var(--field-line); border-radius: 6px; cursor: pointer; }
 .cue-steps button[aria-current="step"] { color: var(--surface); background: var(--select); border-color: var(--select); }
-.cue-text { margin: 0; min-height: 52px; }
+.cue-text { margin: 0; min-height: 3.06em; }
 .js .cue.cue-many { flex-direction: column; gap: 8px; }
 .cue-many .cue-steps { flex-wrap: wrap; }
 @media (max-width: 880px) { .js .cue { flex-direction: column; gap: 8px; } .cue-text { min-height: 0; } }
@@ -275,7 +278,7 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
   margin: 26px auto 0;
   padding: 8px 20px;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--small);
   font-weight: 700;
   color: var(--accent);
   background: var(--surface);
@@ -290,7 +293,7 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 #viewer { width: fit-content; max-width: 96vw; max-height: 94vh; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); cursor: zoom-out; }
 #viewer::backdrop { background: rgba(10, 16, 40, .72); }
 #viewer img { display: block; max-width: 100%; max-height: calc(94vh - 84px); width: auto; height: auto; border-radius: 6px; background: #fff; }
-#viewer-close { display: block; margin: 0 0 10px auto; padding: 7px 14px; font: inherit; font-size: 14px; font-weight: 700; color: var(--on-accent); background: var(--accent); border: 0; border-radius: 6px; cursor: pointer; }
+#viewer-close { display: block; margin: 0 0 10px auto; padding: 7px 14px; font: inherit; font-size: var(--small); font-weight: 700; color: var(--on-accent); background: var(--accent); border: 0; border-radius: 6px; cursor: pointer; }
 
 /* Search and categories: plain, no box, like a sidebar list */
 .rail-col { align-self: stretch; padding-top: 88px; }
@@ -300,7 +303,6 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
   width: 100%;
   padding: 10px 40px 10px 14px;
   font: inherit;
-  font-size: 17px;
   color: var(--ink);
   background: var(--surface);
   border: 1px solid var(--field-line);
@@ -309,16 +311,16 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .search svg { position: absolute; right: 12px; top: 50%; width: 20px; height: 20px; margin-top: -10px; color: var(--ink-soft); pointer-events: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; color: var(--ink-soft); }
+legend { padding: 0; margin-bottom: 10px; font-size: var(--small); font-weight: 700; color: var(--ink-soft); }
 .checks { display: flex; flex-direction: column; gap: 12px; }
-.check { display: flex; align-items: center; gap: 12px; font-size: 17px; cursor: pointer; }
+.check { display: flex; align-items: center; gap: 12px; cursor: pointer; }
 .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--select); }
-#count { margin: 0; font-size: 14px; color: var(--ink-soft); }
+#count { margin: 0; font-size: var(--small); color: var(--ink-soft); }
 #clear {
   align-self: flex-start;
   padding: 7px 12px;
   font: inherit;
-  font-size: 14px;
+  font-size: var(--small);
   font-weight: 700;
   color: var(--accent);
   background: transparent;
@@ -327,8 +329,33 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
   cursor: pointer;
 }
 .empty { margin: 0; padding: 28px 32px; background: var(--surface); border: 1px dashed var(--field-line); border-radius: 12px; }
-.foot { margin: 0; font-size: 14px; color: var(--ink-soft); text-align: center; }
+.foot { margin: 0; font-size: var(--small); color: var(--ink-soft); text-align: center; }
 .post[hidden], .empty[hidden], #clear[hidden] { display: none; }
+
+/* Screen sizes. One column below 881px (phone and tablet, at the end of this sheet). Two columns from there:
+   small laptop (881 to 1099px: a slimmer filter column, so the cards keep their width), laptop (the sizes set
+   above), large (from 1400px) and extra large (from 1640px). The two large sizes also need a tall enough window,
+   so a video never grows taller than the screen it plays on. The text steps up with the page, which keeps a line
+   of text a comfortable length. */
+@media (min-width: 881px) and (max-width: 1099px) { :root { --rail: 200px; --gap: 28px; } }
+@media (min-width: 1400px) and (min-height: 680px) {
+  :root { --page: 1200px; --rail: 240px; --gap: 40px; --small: 15px; }
+  body { font-size: 18px; }
+  h1 { font-size: 25px; }
+  h2 { font-size: 28px; }
+  .logo { height: 32px; }
+  .post { padding: 28px 36px 30px; }
+}
+@media (min-width: 1640px) and (min-height: 800px) {
+  :root { --page: 1340px; --rail: 256px; --gap: 44px; --small: 16px; }
+  body { font-size: 19px; }
+  h1 { font-size: 27px; }
+  h2 { font-size: 30px; }
+  .logo { height: 34px; }
+  .post { padding: 32px 42px 34px; }
+  .feed { gap: 32px; }
+  .pill { font-size: 13px; }
+}
 
 @media (max-width: 880px) {
   .top { padding-bottom: 26px; }
@@ -503,7 +530,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
       </div>
       <h2><a href="#ai-retail-maps">AI Retail Maps: Build a Map Once, Use It Everywhere</a></h2>
       <p class="intro">Retail maps now live on the listing, not inside a single document. Build one on the Maps tab, ask Otto to add what is nearby, put real retailer logos on the bubbles, add distance rings, drive times and a 3D aerial view, then drop it into any document or export it as an image.</p>
-      <figure class="shot" data-area="Marketing" data-card="Build a Retail Map Once, Use It Everywhere" data-card-img="shots/map-clip-last.jpg" data-card-clip="shots/map-clip.mp4 shots/map-clip-first.jpg" data-card-hero-w="60.7 60" data-card-pops="shots/map-clip-blurb.jpg -26.6 9 39.4 1.4; shots/map-clip-legend.jpg 84.3 22 42.8 1.4" data-card-pops-at="7.7 8.9">
+      <figure class="shot" data-area="Marketing" data-card="Build a Retail Map Once, Use It Everywhere" data-card-img="shots/map-clip-last-2.jpg" data-card-clip="shots/map-clip-2.mp4 shots/map-clip-first-2.jpg" data-card-hero-w="60.7 60" data-card-pops="shots/map-clip-blurb.jpg -26.6 9 39.4 1.4; shots/map-clip-legend.jpg 84.3 22 42.8 1.4" data-card-pops-at="7.7 8.9">
         <video src="shots/retail-map-2.mp4" poster="shots/retail-map-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Building a retail map: clicking New Map on a deal, asking Otto to add the nearest grocery stores, adding a store by name with Search, using Find Logo to put its logo on the bubble, turning on a colored header, setting a blue border on every bubble in Bubble Styles, then, on a second demo map, adding distance rings and drive-time areas and switching to the 3D aerial view."></video>
         <ol class="cues">
           <li data-at="0">On a deal, open <strong>Maps</strong> and click <strong>New Map</strong>.</li>
