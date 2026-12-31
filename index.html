@@ -191,8 +191,8 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .titlecard.wait .tc-pop { opacity: 0; transform: translateY(2.2cqw) scale(0.6); }
 @keyframes tc-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -0.8cqw; } }
 /* A piece that is live (the call bar while it rings): data-card-ring names it by its place in the list. A light runs
-   round its edge, its glow breathes, rings spread from it, and data-card-dot ("x y" in hundredths of the piece) pulses
-   over one real dot on it. Only light and motion are drawn; the piece itself is the real bar. */
+   round its edge, its glow breathes, and rings spread from it. data-card-dot pulses over one real dot on a piece:
+   "x y" (hundredths of the live piece) or "i x y [colour]" for piece i. Only light and motion are drawn. */
 .tc-pop.tc-ring { overflow: visible; z-index: 2; padding: 0.5cqw; background: linear-gradient(100deg, oklch(58% 0.24 292) 0%, oklch(62% 0.2 268) 22%, oklch(97% 0.03 290) 38%, oklch(62% 0.2 268) 54%, oklch(58% 0.24 292) 76%, oklch(62% 0.2 268) 100%) 0 0 / 220% 100%; animation: tc-float 3.6s ease-in-out infinite, tc-glow 1.5s ease-in-out infinite, tc-run 1.9s linear infinite; }
 .tc-pop.tc-ring img { position: relative; border-radius: calc(var(--pop-r, 1.3cqw) - 0.5cqw); }
 .tc-pop.tc-ring::before, .tc-pop.tc-ring::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; animation: tc-ripple 1.9s ease-out infinite; }
@@ -200,8 +200,10 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 @keyframes tc-run { from { background-position: 183% 0; } to { background-position: 0% 0; } }
 @keyframes tc-glow { 0%, 100% { box-shadow: 0 0 4.5cqw 0.3cqw oklch(66% 0.21 292 / 0.5), 0 2cqw 4.6cqw oklch(0% 0 0 / 0.55); } 50% { box-shadow: 0 0 8cqw 1.5cqw oklch(70% 0.21 292 / 0.9), 0 2cqw 4.6cqw oklch(0% 0 0 / 0.55); } }
 @keyframes tc-ripple { 0% { box-shadow: 0 0 0 0 oklch(90% 0.08 290 / 0.75); } 100% { box-shadow: 0 0 0 4.4cqw oklch(90% 0.08 290 / 0); } }
-.tc-pulse { position: absolute; width: 1.4cqw; height: 1.4cqw; margin: -0.7cqw 0 0 -0.7cqw; border-radius: 50%; pointer-events: none; animation: tc-pulse 1s ease-out infinite; }
-@keyframes tc-pulse { 0% { box-shadow: 0 0 0 0 oklch(78% 0.17 62 / 0.9); } 100% { box-shadow: 0 0 0 1.9cqw oklch(78% 0.17 62 / 0); } }
+.tc-pulse { position: absolute; width: 1.4cqw; height: 1.4cqw; margin: -0.7cqw 0 0 -0.7cqw; border-radius: 50%; pointer-events: none; }
+.tc-pulse::before, .tc-pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--pulse, oklch(78% 0.17 62)); opacity: 0; animation: tc-pulse 1.3s ease-out infinite; }
+.tc-pulse::after { animation-delay: 0.65s; }
+@keyframes tc-pulse { 0% { transform: scale(1); opacity: 0.75; } 100% { transform: scale(3.8); opacity: 0; } }
 /* Scene: in place of one whole screen, a few real pieces cut from the product, set large enough to read.
    data-card-parts lists them as "file left top width [corner]" in hundredths of the card's width, one per semicolon;
    top is measured from just under the title, so a title that takes more room on a phone never touches them. */
@@ -214,7 +216,7 @@ figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-soft); }
 .tc-detail { transition-delay: 0.18s; }
 .titlecard.wait .tc-win { transform: translateY(2.4cqw); }
 .titlecard.wait .tc-detail { transform: translateY(3cqw) scale(0.93); }
-@media (prefers-reduced-motion: reduce) { .titlecard, .tc-win, .tc-detail, .tc-part, .tc-pop { transition: none; } .tc-pop, .tc-pop.tc-ring, .tc-pop.tc-ring::before, .tc-pop.tc-ring::after, .tc-pulse { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .titlecard, .tc-win, .tc-detail, .tc-part, .tc-pop { transition: none; } .tc-pop, .tc-pop.tc-ring, .tc-pop.tc-ring::before, .tc-pop.tc-ring::after, .tc-pulse::before, .tc-pulse::after { animation: none; } }
 @container (max-width: 460px) { .tc-url { color: transparent; } .tc-scene { margin-top: 2.4cqw; } }
 /* On a phone a long title takes two lines, so the scene is drawn a little smaller to stay inside the card. */
 @container (max-width: 380px) { .tc-scene { transform: scale(0.9); transform-origin: 50% 0; } .tc-hero { width: calc(var(--hero-w-s, 80) * 1cqw); margin-top: 3.4cqw; } }
@@ -429,7 +431,7 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
         </figure>
         <h3>Set Up Your Number</h3>
         <p class="sub">You do this one time, and it takes a few minutes. Have your cell phone nearby.</p>
-        <figure class="shot" data-area="Calling" data-card="Set Up Your Buildout Number" data-card-parts="shots/dialer-part-steps.jpg 4 0 92; shots/dialer-part-area.jpg 4 9.2 37.4; shots/dialer-part-calls.jpg 43.9 9.2 52.1">
+        <figure class="shot" data-area="Calling" data-card="Set Up Your Buildout Number" data-card-img="shots/dialer-card-screen.jpg" data-card-hero-w="64 57" data-card-dot="0 10.14 56.9 #3F86F2" data-card-pops="shots/dialer-part-area.jpg -25.4 27.5 49; shots/dialer-part-calls.jpg 64.8 9.4 59.5">
           <video src="shots/dialer-setup.mp4" poster="shots/dialer-setup-poster.jpg" width="1600" height="1000" muted loop playsinline controls preload="metadata" aria-label="Setting up the Buildout Dialer: the Get started button on the Buildout Dialer row in Profile Settings, the What to expect screen, choosing area code 854, allowing the microphone and verifying a cell number, the review screen with the 911 notice and Activate dialer, the Confirm your number screen, and the finished row showing the number as Active."></video>
           <ol class="cues">
             <li data-at="0">In <strong>Profile Settings</strong>, select <strong>Integrations</strong>. On the Buildout Dialer row, click <strong>Get started</strong>.</li>
@@ -784,16 +786,16 @@ legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 700; col
             qim.alt = '';
             qim.src = f[0];
             pop.appendChild(qim);
-            if (String(i) === fig.getAttribute('data-card-ring')) {
-              pop.className += ' tc-ring';
-              var dotAt = (fig.getAttribute('data-card-dot') || '').split(/\s+/);
-              if (dotAt.length === 2) {
-                var dot = document.createElement('span');
-                dot.className = 'tc-pulse';
-                dot.style.left = dotAt[0] + '%';
-                dot.style.top = dotAt[1] + '%';
-                pop.appendChild(dot);
-              }
+            if (String(i) === fig.getAttribute('data-card-ring')) pop.className += ' tc-ring';
+            var dotAt = (fig.getAttribute('data-card-dot') || '').split(/\s+/).filter(Boolean);
+            if (dotAt.length === 2) dotAt.unshift(fig.getAttribute('data-card-ring'));
+            if (dotAt.length >= 3 && String(i) === String(dotAt[0])) {
+              var dot = document.createElement('span');
+              dot.className = 'tc-pulse';
+              dot.style.left = dotAt[1] + '%';
+              dot.style.top = dotAt[2] + '%';
+              if (dotAt[3]) dot.style.setProperty('--pulse', dotAt[3]);
+              pop.appendChild(dot);
             }
             hero.appendChild(pop);
           });
